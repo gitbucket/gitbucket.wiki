@@ -46,5 +46,5 @@ for repo in `echo $repos`; do
 done
 ```
 
-**The purpose of this example is providing a skeleton of how to achieve the migration.**
+**The purpose of this example is providing a skeleton of how to achieve the migration, not a definitive guide for every system out there.**
 
