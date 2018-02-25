@@ -1,7 +1,7 @@
 ## This guide assumes:
 
-- You have a working installation of GitBucket and have the admin access
-- You have access to all the repositories (either on you local filesystem or via remote access)
+- You have a working installation of GitBucket and admin access
+- You have access to the existing repositories (either on you local filesystem or via remote access)
 
 ### In this example
 
@@ -18,7 +18,8 @@
 - List all repos from existing system via API
 - Create and push them to GitBucket (preserving all refs)
 
-### Here is a working script for migrating all repos from github.com/gitbucket to a local installation
+Here is a working script for migrating all repos from github.com/gitbucket to a local installation. **We're only providing this example as a skeleton for your migration, not a definitive guide for every system out there.**
+
 
 ```bash
 #!/bin/bash
@@ -46,5 +47,4 @@ for repo in `echo $repos`; do
 done
 ```
 
-**The purpose of this example is providing a skeleton of how to achieve the migration, not a definitive guide for every system out there.**
 
