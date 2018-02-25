@@ -6,6 +6,7 @@
 ### In this example
 
 - We're migrate the `gitbucket` organization on Github to `acme` group on local GitBucket installation
+- Local GitBucket is available at `gitbucket.acme.local` (HTTP and SSH available on default ports)
 - You have bash, git, [httpie](https://httpie.org/), and [jq](https://stedolan.github.io/jq/), all of these are available on popular systems like Ubuntu/CentOS/OSX(Homebrew). (TODO: Windows)
 - We're going to authenticate via SSH
 - We're migrating repository only, no issue/pr/wiki
