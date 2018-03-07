@@ -2,24 +2,13 @@ GitBucket supports the OpenID Connect authentication since 4.21.0.
 
 ## Prerequisite
 
-Check if your IdP satisfies the followings:
+Check if your IdP (OpenID Provider) satisfies the followings:
 
 - A client ID and client secret must be given by the IdP.
 - The IdP must provide its metadata on `ISSUER_URL/.well-known/openid-configuration`.
 - The IdP must provide an email address by the `email` claim.
 - The IdP should provide full name of a user by the `name` claim.
 - The IdP may provide a username by the `preferred_username` claim.
-
-GitBucket does the followings on the OpenID Connect authentication:
-
-1. Try to extract the username for the identity from:
-    - If the `preferred_username` claim is given, use it.
-    - If the `email` claim is given, use first part of it (before `@`).
-1. Check if the username already exists:
-    - If the username already exists, raise an error.
-    - If the username does not exist, create a user.
-1. Federate the user and the identity (i.e. the pair of `iss` and `sub` claim).
-1. Sign in as the user.
 
 ## Getting Started
 
@@ -74,3 +63,16 @@ Setup your GitBucket:
     - Expected signature algorithm: RS256
 1. Sign out.
 1. Sign in with OpenID Connect.
+
+## How it works
+
+GitBucket does the followings on the OpenID Connect authentication:
+
+1. Try to extract the username for the identity from:
+    - If the `preferred_username` claim is given, use it.
+    - If the `email` claim is given, use first part of it (before `@`).
+1. Check if the username already exists:
+    - If the username already exists, raise an error.
+    - If the username does not exist, create a user.
+1. Federate the user and the identity (i.e. the pair of `iss` and `sub` claim).
+1. Sign in as the user.
