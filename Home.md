@@ -11,7 +11,7 @@ Welcome to the GitBucket wiki!
  * [[Reverse proxy with Nginx]]
  * [[Reverse proxy with Apache]]
  * [[Reverse proxy with Caddy]]
- * [[Complete Ubuntu installation guide (Ubuntu 16.04, Apache reverse proxy, Tomcat 8, Java 8, MySQL)|Installation-on-ubuntu-16.04-with-oracle_java8---tomcat8---mysql---proper-apache_proxy]]
+ * [[Complete Ubuntu installation guide (Tomcat, MySQL, Apache reverse proxy)|Installation-on-ubuntu-16.04-with-oracle_java8---tomcat8---mysql---proper-apache_proxy]]
  * [[Install as a systemd Service]]
 * [Installation on CentOS 7 with PostgreSQL and Tomcat](https://noobient.com/post/169866128061/installing-gitbucket-with-postgresql-and-tomcat-on) (external site)
 * [[Importing existing repos]] (migration guide)
