@@ -3,7 +3,7 @@ FAQ
 
   1. [Can I test GitBucket actually before installation?](#1-can-i-test-gitbucket-actually-before-installation)
   1. [What's default root username and password?](#2-whats-default-root-username-and-password)
-  1  [What's limitation of password?](#3-whats-limitation-of-password)
+  1. [What's limitation of password?](#3-whats-limitation-of-password)
   1. [Docker image?](#4-docker-image)
   1. ["Unsupported major.minor version 52.0" Error?](#5-unsupported-majorminor-version-520-error)
   1. [```gitbucket-gist-plugin``` doesn't work after upgrading to GitBucket 4.x](#6-gitbucket-gist-plugin-doesnt-work-after-upgrading-to-gitbucket-4x)
