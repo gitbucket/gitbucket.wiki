@@ -17,6 +17,7 @@ There are several existing Docker images for `GitBucket`:
  - https://github.com/takezoe/gitbucket-docker - directly from the author of GitBucket
  - https://hub.docker.com/r/million12/gitbucket/ - with built in nginx
  - https://gitbucket.pgollor.de/docker/gitbucket - for using with `docker-compose`
+ - https://github.com/int128/gitbucket-docker - Kubernetes ready Docker image
  - **many** more: https://hub.docker.com/search/?isAutomated=0&isOfficial=0&page=1&pullCount=0&q=gitbucket&starCount=0
 
 Notes
