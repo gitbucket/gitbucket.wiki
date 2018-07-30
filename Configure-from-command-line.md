@@ -11,7 +11,7 @@ $ java -Dgitbucket.db.url=jdbc:postgresql://localhost/gitbucket \
        -jar gitbucket.war
 ```
 
-Or you can give configurations via environmental variables as follows:
+Or you can give configurations as environmental variables as follows:
 
 ```bash
 $ export GITBUCKET_DB_URL=jdbc:postgresql://localhost/gitbucket
@@ -19,3 +19,17 @@ $ export GITBUCKET_DB_USER=test
 $ export GITBUCKET_DB_PASSWORD=test
 $ java -jar gitbucket.war
 ```
+
+As an another example, you can give a base url which is normally configured in `gitbucket.conf` as system properties:
+
+```bash
+$ java -Dgitbucket.base_url=http://localhost:8080 -jar gitbucket.war
+```
+
+Or via environmental variables:
+
+```bash
+$ export GITBUCKET_BASE_URL=http://localhost:8080
+$ java -jar gitbucket.war
+```
+
