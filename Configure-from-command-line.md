@@ -33,3 +33,10 @@ $ export GITBUCKET_BASE_URL=http://localhost:8080
 $ java -jar gitbucket.war
 ```
 
+GitBucket look for each configuration item in following order:
+
+1. System property
+2. Environment variable
+3. Configuration file
+
+So you can overwrite specific configuration items by specifying system properties or defining environment variables.
