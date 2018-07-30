@@ -1,6 +1,4 @@
-GitBucket configuration is saved to `GITBUCKET_HOME/gitbucket.conf` and database connection is configured by `GITBUCKET_HOME/database.conf`.
-
-All configuration items of these files can be given as system properties or environmental variables. In particular, it's useful when running GitBucket in a docker container.
+Normally, GitBucket configuration is saved to `GITBUCKET_HOME/gitbucket.conf` and database connection is configured by `GITBUCKET_HOME/database.conf`. All configuration items of these files can be given as system properties or environmental variables too. In particular, it's useful when running GitBucket in a docker container.
 
 For example, it's possible to run GitBucket with a specified database as follows:
 
