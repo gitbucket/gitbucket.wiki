@@ -17,6 +17,7 @@ Welcome to the GitBucket wiki!
 * [[Importing existing repos]] (migration guide)
 ## 2. Configuration
 
+ * [[Configure from command line]]
  * [[External database configuration]]
  * [[Enabling SSH access to repository]]
  * [[LDAP Authentication Settings]]
