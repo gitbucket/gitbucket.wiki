@@ -81,6 +81,23 @@ Configure Jenkins:
 
 Then, fix jobs to use credentials.
 
+## Pitfalls
+
+### Jenkins tries to clone from the wrong URL and uses an old Git client
+
+If your build fails with the following message:
+
+```
+hudson.plugins.git.GitException: Command "git fetch --no-tags --progress http://servername/Owner/Repo.git +refs/heads/master:refs/remotes/origin/master" returned status code 128:
+stdout:
+stderr: error: RPC failed; result=22, HTTP code = 404
+fatal: The remote end hung up unexpectedly
+```
+
+Then, this is caused by Jenkins trying to fetch from the Git repository under the URL `http://servername/Owner/Repo.git` instead of `http://servername/git/Owner/Repo.git`. GitBucket provides a redirect from the former to the latter URL, but this is not supported by older versions of Git.
+
+A solution can be to install a newer Git client on the machine doing the checkout.
+
 ## See also
 
 - [Branches and Pull Requests - jenkins.io](https://jenkins.io/doc/book/pipeline/multibranch/)
