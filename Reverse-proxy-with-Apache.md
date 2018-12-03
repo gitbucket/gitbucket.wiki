@@ -1,5 +1,5 @@
 ### Prerequisites
-1. Is installed and running on your server.
+1. Apache is installed and running on your server.
 2. GitBucket is running on some `port`. The default is `8080`.
 
 ### Apache HTTP server set up
