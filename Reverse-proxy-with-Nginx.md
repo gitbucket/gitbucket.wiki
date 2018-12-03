@@ -1,5 +1,5 @@
 ### Prerequisites
-1. Is installed and running on your server.
+1. Nginx is installed and running on your server.
 2. GitBucket is running on some `port`. The default is `8080`.
 3. Know what domain you want GitBucket running
 
