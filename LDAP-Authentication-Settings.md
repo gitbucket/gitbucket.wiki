@@ -1,6 +1,17 @@
 GitBucket added support for LDAP Authentication in the version 1.5. 
 This Wiki page describes how to configure and troubleshoot it.
 
+## Prerequisites
+
+### LDAP Prerequisites
+
+User accounts do NOT need to exist in Gitbucket first.  When an LDAP user tries to authenticate, a new Gitbucket user will be created automatically.  When an existing user tries to authenticate, LDAP will be searched first.  Therefore existing Gitbucket users will be able to login with their LDAP password as soon as LDAP is configured. 
+
+### LDAP Prerequisites
+
+* Gitbucket needs access to search the LDAP server to convert a username into a DN in LDAP.  If this cannot be done anonymously (most common) then a Bind DN and Bind password need to be configured with access to search the directory for users.
+* Gitbucket reads the extended information (full name and email address) as the user logging in.  Therefore LDAP users need access to read their own entry in LDAP.
+
 ## Configuration
 
 1. Login as Admin
@@ -87,6 +98,9 @@ The following is the explanation for the above error messages:
 * **System LDAP authentication failed**
     * Failed to access LDAP server by using _Bind DN_ and _Bind Password_
     * Wrong _LDAP Host_, _LDAP Port_, _Bind DN_ or _Bind Password_
+* **No Such Object LDAPException: Matched DN:**
+    * Could not read the user entry as that user
+    * User access to their own entry in LDAP may not have been granted
 * **User does not exists**
     * LDAP searched the user account from _Base DN_ but did not find it
 * **User LDAP Authentication Failed**
