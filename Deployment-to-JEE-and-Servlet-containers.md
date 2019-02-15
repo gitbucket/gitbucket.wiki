@@ -58,7 +58,30 @@ Example:
 
 ## Tomcat 7
 
-*TODO*
+- install java8
+- install tomcat7
+Open /etc/tomcat/tomcat.conf and add the following line:
+
+JAVA_OPTS="-Djava.security.egd=file:/dev/urandom"
+Also edit /etc/tomcat/server.xml to have an ending similar to this:
+
+<Context path="" docBase="gitbucket">
+        <!-- Default set of monitored resources -->
+        <WatchedResource>WEB-INF/web.xml</WatchedResource>
+</Context>
+
+Time to get GitBucket itself. Make sure to change the version number to the latest:
+
+export GITBUCKET_VERSION='4.20.0'
+wget https://github.com/gitbucket/gitbucket/releases/download/${GITBUCKET_VERSION}/gitbucket.war
+cp gitbucket.war /var/lib/tomcat/webapps/gitbucket.war
+chown root.tomcat /var/lib/tomcat/webapps/gitbucket.war
+restorecon -v /var/lib/tomcat/webapps/gitbucket.war
+ln -s /usr/share/tomcat/.gitbucket /opt/gitbucket
+Make sure SELinux won’t intervene, so install the GitBucket SELinux policy module and also fix file permissions, as explained on the link.
+
+Start tomcat
+
 
 ## Tomcat 8
 
