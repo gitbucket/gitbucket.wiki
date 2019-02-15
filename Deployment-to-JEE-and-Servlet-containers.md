@@ -72,16 +72,17 @@ Also edit /etc/tomcat/server.xml to have an ending similar to this:
 
 Time to get GitBucket itself. Make sure to change the version number to the latest:
 
-export GITBUCKET_VERSION='4.20.0'
-wget https://github.com/gitbucket/gitbucket/releases/download/${GITBUCKET_VERSION}/gitbucket.war
-cp gitbucket.war /var/lib/tomcat/webapps/gitbucket.war
-chown root.tomcat /var/lib/tomcat/webapps/gitbucket.war
-restorecon -v /var/lib/tomcat/webapps/gitbucket.war
-ln -s /usr/share/tomcat/.gitbucket /opt/gitbucket
+- 'export GITBUCKET_VERSION='4.20.0''
+- 'wget https://github.com/gitbucket/gitbucket/releases/download/${GITBUCKET_VERSION}/gitbucket.war'
+- 'cp gitbucket.war /var/lib/tomcat/webapps/gitbucket.war'
+- 'chown root.tomcat /var/lib/tomcat/webapps/gitbucket.war'
+- 'restorecon -v /var/lib/tomcat/webapps/gitbucket.war'
+- 'ln -s /usr/share/tomcat/.gitbucket /opt/gitbucket'
+
 Make sure SELinux won’t intervene, so install the GitBucket SELinux policy module and also fix file permissions, as explained on the link.
 
 Start tomcat
-
+- 'service tomcat start'
 
 ## Tomcat 8
 
