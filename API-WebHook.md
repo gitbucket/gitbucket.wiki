@@ -87,11 +87,15 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
 
 With a default local installation, having created a token for the `root` user, calling
 
-`curl -H "Authorization: token 6b690aa9e528c54835619b2cb717f61035e9a013" http://localhost:8080/api/v3/user`
+```
+curl -H "Authorization: token 6b690aa9e528c54835619b2cb717f61035e9a013" http://localhost:8080/api/v3/user
+```
 
 answers
 
-`{"login":"root","email":"root@localhost","type":"User","site_admin":true     ,"created_at":"2016-04-01T13:27:12Z","url":"http://localhost:8080/api/v3/users/root","html_url":"http://localhost:8080/root"}`
+```
+{"login":"root","email":"root@localhost","type":"User","site_admin":true,"created_at":"2016-04-01T13:27:12Z","url":"http://localhost:8080/api/v3/users/root","html_url":"http://localhost:8080/root"}
+```
 
 ## WebHook Events
 
