@@ -81,6 +81,7 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
    * [List all groups](https://developer.github.com/v3/orgs/#list-all-organizations) (since v4.30)
    * [Get a single group](https://developer.github.com/v3/orgs/#get-an-organization) (since v4.3)
    * [List repositories for this group](https://developer.github.com/v3/repos/#list-organization-repositories) (since v4.3)
+   * [Create a new group](https://developer.github.com/enterprise/v3/enterprise-admin/orgs/#create-an-organization) (since v4.31.0)
 
 
 ### Example
