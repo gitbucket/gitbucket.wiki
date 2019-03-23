@@ -34,13 +34,7 @@ db {
 
 It's not supported officially, but it might work with MariaDB 10.2.1 (or higher) as well.
 
-Note: If see a following exception with MySQL8, probably it's caused by the change in the default authentication plugin in MySQL8.
-
-```
-java.sql.SQLInvalidAuthorizationSpecException: Access denied for user 'gitbucket'@'localhost' (using password: NO)
-```
-
-Since GitBucket doesn't support it so far, you need to change authentication method in MySQL side as follows:
+Note: If see a following exception like `java.sql.SQLInvalidAuthorizationSpecException: Access denied for user 'gitbucket'@'localhost' (using password: NO)` with MySQL8, probably it's caused by the change in the default authentication plugin in MySQL8. Since GitBucket doesn't support it so far, you need to change authentication method in MySQL side as follows:
 
 ```
 ALTER  USER 'testuser'@'localhost' IDENTIFIED  WITH  mysql_native_password  BY 'testpassword';
