@@ -130,3 +130,7 @@ Under a server of Windows + IIS environment, if you are not able to push large f
 In this case, you can raise the **Maximum allowed content length** value as [explained in this documentation](https://www.iis.net/configreference/system.webserver/security/requestfiltering/requestlimits).
 
 Note: this could happen even if you are not using Helicontech Zoo or Tomcat as introduced above; a standalone app could also be interfered by IIS.
+
+#### Maximum File Upload
+To set Maximum file upload, add to the end of catalina.properties
+´gitbucket.maxFileSize=(Size in KB)´
