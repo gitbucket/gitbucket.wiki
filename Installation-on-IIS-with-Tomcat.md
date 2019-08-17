@@ -134,4 +134,4 @@ Note: this could happen even if you are not using Helicontech Zoo or Tomcat as i
 #### Maximum File Upload
 To set Maximum file upload, add to the end of catalina.properties
 
-´gitbucket.maxFileSize=(Size in KB)´
+`gitbucket.maxFileSize=(Size in KB)`
