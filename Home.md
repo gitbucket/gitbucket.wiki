@@ -6,6 +6,7 @@ Welcome to the GitBucket wiki!
  * [Installation](https://github.com/gitbucket/gitbucket#installation)
  * [[Installation on Mac]]
  * [[Installation on IIS with Tomcat]]
+ * [[Tomcat8 configuration]]
  * [[Installation using Docker|Docker]]
  * [[Deployment to JEE and Servlet containers]]
  * [[Reverse proxy with Nginx]]
