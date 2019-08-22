@@ -43,5 +43,6 @@ Welcome to the GitBucket wiki!
  * [[How to Close/Reference issues and pull request]]
  * [[Backup]]
  * [[FAQ]]
+ * [[Build]]
 
 If you are interested in GitBucket development, you can find documents for GitBucket development at: https://github.com/gitbucket/gitbucket/blob/master/doc/readme.md
