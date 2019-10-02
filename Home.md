@@ -8,7 +8,7 @@ Welcome to the GitBucket wiki!
  * [[Installation on IIS with Tomcat]]
  * [[Tomcat8 configuration]]
  * [[Installation using Docker|Docker]]
- * [[Installation on Raspberry Pi]](https://github.com/gitbucket/gitbucket/wiki/Installation-on-a-Raspberry-Pi)
+ * [Installation on Raspberry Pi](https://github.com/gitbucket/gitbucket/wiki/Installation-on-a-Raspberry-Pi)
  * [[Deployment to JEE and Servlet containers]]
  * [[Reverse proxy with Nginx]]
  * [[Reverse proxy with Apache]]
