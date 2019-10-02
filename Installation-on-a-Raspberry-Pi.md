@@ -23,6 +23,7 @@ In order to set up a systemd Service we need to create a dedicated system-user f
 ### 3. Create GitBucket Directory
 
 `sudo mkdir /opt/gitbucket`
+
 `cd /opt/gitbucket`
 
 
