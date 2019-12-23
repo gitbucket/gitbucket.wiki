@@ -10,6 +10,7 @@ FAQ
   1. [How to upgrade GitBucket?](#7-how-to-upgrade-gitbucket)
   1. [How to backup GitBucket data?](#8-how-to-backup-gitbucket-data)
   1. [How to contribute to GitBucket?](#9-how-to-contribute-to-gitbucket)
+  1. [How to reset admin password?](#10-how-to-reset-admin-password)
 
 -----
 ## 1. Can I test GitBucket actually before installation?
@@ -84,7 +85,7 @@ You can help the project in many different ways:
 - we need help to consume/answer issues. If you know any answer to some issues, please help us answering them.
 - when contributing, please follow our [contributing](https://github.com/gitbucket/gitbucket/blob/master/.github/CONTRIBUTING.md) guidelines and respect the templates when creating issues and pull-request
 
-## 10. How can I reset admin password?
+## 10. How to reset admin password?
 
 You can reset admin password by updating the database directly by executing the following SQL:
 
