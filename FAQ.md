@@ -83,3 +83,12 @@ You can help the project in many different ways:
 - we need help to write more documentation either in GitBucket main documentation, wiki or FAQ.
 - we need help to consume/answer issues. If you know any answer to some issues, please help us answering them.
 - when contributing, please follow our [contributing](https://github.com/gitbucket/gitbucket/blob/master/.github/CONTRIBUTING.md) guidelines and respect the templates when creating issues and pull-request
+
+## 10. How can I reset admin password?
+
+You can reset admin password by updating the database directly by executing the following SQL:
+
+```sql
+update account set password='dc76e9f0c0006e8f919e0c515c66dbba3982f785' where user_name = 'root';
+```
+See more details at: https://github.com/gitbucket/gitbucket/issues/872#issuecomment-129834424
