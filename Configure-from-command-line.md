@@ -9,11 +9,11 @@ The following options are available in the standalone mode (`java --jar gitbucke
 - `--temp_dir=[TEMP_DIR]`
   - used as the [temporary directory for the jetty application context](https://www.eclipse.org/jetty/documentation/9.3.x/ref-temporary-directories.html). This is the directory into which the `gitbucket.war` file is unpacked, the source files are compiled, etc. If given this parameter **must** match the path of an existing directory or the application will quit reporting an error; if not given the path used will be a `tmp` directory inside the gitbucket home.
 - `--max_file_size=[MAX_FILE_SIZE]`
-  - the max file size in bytes for upload files *( default is 3 MB -> 3 x 1024 x 1024 )*.
+  - the max file size in bytes for upload files (default is 3 MB -> 3 x 1024 x 1024).
 - `--upload_timeout=[MAX_UPLOAD_TIMEOUT]`
-  - the timeout for file uploading *( default is 30 seconds -> 3 x 10000)*.
+  - the timeout for file uploading (default is 30 seconds -> 3 x 10000).
 - `--validate_password`
-  - Whether to validate password, if false you can use any chars in password *( default is true )*
+  - Whether to validate password, if false you can use any chars in password (default is true).
 
 These options can be given via environment variables or system properties as follows:
 
