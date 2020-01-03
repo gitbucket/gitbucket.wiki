@@ -1,25 +1,27 @@
 ## CLI options
 
-The following options are available in the standalone mode (`java --jar gitbucket.war`). Most of these configuration items can be specified as environment variables or system properties.
+The following options are available in the standalone mode (`java --jar gitbucket.war`):
 
 - `--gitbucket.home=[DATA_DIR]`
+  - Data directory of this GitBucket instance (default is `~/.gitbucket`).
 - `--port=[NUMBER]`
-  - the port number in the standalone mode.
+  - Port number in the standalone mode (default is 8080).
 - `--host=[HOSTNAME]`
-  - the host name in the standalone mode.
+  - Host name in the standalone mode.
 - `--prefix=[CONTEXTPATH]`
+  - Context path in the standalone mode (default is /).
 - `--max_file_size=[MAX_FILE_SIZE]`
-  - the max file size in bytes for upload files (default is 3 MB -> 3 x 1024 x 1024).
+  - Max file size in bytes for upload files (default is 3 MB -> 3 x 1024 x 1024).
 - `--upload_timeout=[MAX_UPLOAD_TIMEOUT]`
-  - the timeout for file uploading (default is 30 seconds -> 3 x 10000).
+  - Timeout for file uploading (default is 30 seconds -> 3 x 10000).
 - `--temp_dir=[TEMP_DIR]`
-  - used as the [temporary directory for the jetty application context](https://www.eclipse.org/jetty/documentation/9.3.x/ref-temporary-directories.html). This is the directory into which the `gitbucket.war` file is unpacked, the source files are compiled, etc. If given this parameter **must** match the path of an existing directory or the application will quit reporting an error; if not given the path used will be a `tmp` directory inside the gitbucket home.
+  - Used as the [temporary directory for the jetty application context](https://www.eclipse.org/jetty/documentation/9.3.x/ref-temporary-directories.html). This is the directory into which the `gitbucket.war` file is unpacked, the source files are compiled, etc. If given this parameter **must** match the path of an existing directory or the application will quit reporting an error; if not given the path used will be a `tmp` directory inside the gitbucket home.
 - `--plugin_dir=[PLUGIN_DIR]`
   - Extra directory for plugins (default is undefined). Mainly used for the plugin development.
 - `--validate_password`
   - Whether to validate password, if false you can use any chars in password (default is true).
 
-These options can be given via environment variables or system properties.
+Most of these options can be given via environment variables or system properties.
 
 |CLI options        |Environment variable       |System property            |
 |-------------------|---------------------------|---------------------------|
