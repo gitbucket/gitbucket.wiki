@@ -12,6 +12,22 @@ The following options are available in the standalone mode (`java --jar gitbucke
   - the max file size in bytes for upload files *( default is 3 MB -> 3 x 1024 x 1024 )*.
 - `--upload_timeout=[MAX_UPLOAD_TIMEOUT]`
   - the timeout for file uploading *( default is 30 seconds -> 3 x 10000)*.
+- `--validate_password`
+  - Whether to validate password, if false you can use any chars in password *( default is true )*
+
+These options can be given via environment variables or system properties as follows:
+
+|CLI options        |Environment variable       |System property            |
+|-------------------|---------------------------|---------------------------|
+|--port             |GITBUCKET_PORT             |-                          |
+|--host             |GITBUCKET_HOST             |-                          |
+|--prefix           |GITBUCKET_PREFIX           |-                          |
+|--max_file_size    |GITBUCKET_MAXFILESIZE      |gitbucket.maxFileSize      |
+|--upload_timeout   |GITBUCKET_UPLOADTIMEOUT    |gitbucket.UploadTimeout    |
+|--gitbucket.home   |GITBUCKET_HOME             |gitbucket.home             |
+|--temp_dir         |GITBUCKET_TEMPDIR          |gitbucket.tempDir          |
+|--plugin_dir       |GITBUCKET_PLUGINDIR        |gitbucket.pluginDir        |
+|--validate_password|GITBUCKET_VALIDATE_PASSWORD|gitbucket.validate.password|
 
 ## Override configuration
 
