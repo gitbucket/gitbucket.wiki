@@ -21,7 +21,13 @@ The following options are available in the standalone mode (`java --jar gitbucke
 - `--validate_password`
   - Whether to validate password, if false you can use any chars in password (default is true).
 
-Most of these options can be given via environment variables or system properties.
+For example, you can specify the data directory as follows:
+
+```bash
+$ java --gitbucket.home=/data/gitbucket -jar gitbucket.war
+```
+
+Most of these options can be given via environment variables or system properties. Environment variables are convenient for configuring GitBucket when you run it in a docker container.
 
 |CLI options        |Environment variable       |System property            |
 |-------------------|---------------------------|---------------------------|
@@ -35,11 +41,20 @@ Most of these options can be given via environment variables or system propertie
 |--plugin_dir       |GITBUCKET_PLUGINDIR        |gitbucket.pluginDir        |
 |--validate_password|GITBUCKET_VALIDATE_PASSWORD|gitbucket.validate.password|
 
-## Override configuration
+```bash
+# System property
+$ java -Dgitbucket.home=/data/gitbucket -jar gitbucket.war
 
-Normally, GitBucket configuration is saved to `GITBUCKET_HOME/gitbucket.conf` and database connection is configured by `GITBUCKET_HOME/database.conf`. All configuration items of these files can be given as system properties or environmental variables too. In particular, it's useful when running GitBucket in a docker container.
+# Environmnet variable
+$ export GITBUCKET_HOME=/data/gitbucket
+$ java -jar gitbucket.war
+```
 
-For example, it's possible to run GitBucket with a specified database as follows:
+## Overwrite configuration
+
+Normally, GitBucket configuration which is modified by administrators at the admin page is saved to `GITBUCKET_HOME/gitbucket.conf` and you need to edit `GITBUCKET_HOME/database.conf` to [configure an external database](https://github.com/gitbucket/gitbucket/wiki/External-database-configuration). All configuration items of these files can be given as system properties or environment variables. In particular, it's useful when running GitBucket in a docker container.
+
+For example, you can run GitBucket with a specified database as follows:
 
 ```bash
 $ java -Dgitbucket.db.url=jdbc:postgresql://localhost/gitbucket \
@@ -48,7 +63,7 @@ $ java -Dgitbucket.db.url=jdbc:postgresql://localhost/gitbucket \
        -jar gitbucket.war
 ```
 
-While system properties are used in the above example, environmental variables can be used instead:
+While system properties are used in the above example, environment variables can be used instead:
 
 ```bash
 $ export GITBUCKET_DB_URL=jdbc:postgresql://localhost/gitbucket
@@ -63,7 +78,7 @@ Another example is giving a base url which is normally configured in `gitbucket.
 $ java -Dgitbucket.base_url=http://localhost:8080 -jar gitbucket.war
 ```
 
-Or as an environmental variable:
+Or as an environment variable:
 
 ```bash
 $ export GITBUCKET_BASE_URL=http://localhost:8080
