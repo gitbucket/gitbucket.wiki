@@ -1,3 +1,20 @@
+## CLI options
+
+The following options are available in the standalone mode (`java --jar gitbucket.war`). Most of these configuration items can be specified as environment variables or system properties.
+
+- `--port=[NUMBER]`
+- `--prefix=[CONTEXTPATH]`
+- `--host=[HOSTNAME]`
+- `--gitbucket.home=[DATA_DIR]`
+- `--temp_dir=[TEMP_DIR]`
+  - used as the [temporary directory for the jetty application context](https://www.eclipse.org/jetty/documentation/9.3.x/ref-temporary-directories.html). This is the directory into which the `gitbucket.war` file is unpacked, the source files are compiled, etc. If given this parameter **must** match the path of an existing directory or the application will quit reporting an error; if not given the path used will be a `tmp` directory inside the gitbucket home.
+- `--max_file_size=[MAX_FILE_SIZE]`
+  - the max file size in bytes for upload files *( default is 3 MB -> 3 x 1024 x 1024 )*.
+- `--upload_timeout=[MAX_UPLOAD_TIMEOUT]`
+  - the timeout for file uploading *( default is 30 seconds -> 3 x 10000)*.
+
+## Override configuration
+
 Normally, GitBucket configuration is saved to `GITBUCKET_HOME/gitbucket.conf` and database connection is configured by `GITBUCKET_HOME/database.conf`. All configuration items of these files can be given as system properties or environmental variables too. In particular, it's useful when running GitBucket in a docker container.
 
 For example, it's possible to run GitBucket with a specified database as follows:
@@ -18,20 +35,20 @@ $ export GITBUCKET_DB_PASSWORD=test
 $ java -jar gitbucket.war
 ```
 
-An another example is giving a base url which is normally configured in `gitbucket.conf` as system properties:
+Another example is giving a base url which is normally configured in `gitbucket.conf` as a system property:
 
 ```bash
 $ java -Dgitbucket.base_url=http://localhost:8080 -jar gitbucket.war
 ```
 
-Or as environmental variables:
+Or as an environmental variable:
 
 ```bash
 $ export GITBUCKET_BASE_URL=http://localhost:8080
 $ java -jar gitbucket.war
 ```
 
-GitBucket look for each configuration item in following order:
+GitBucket looks for each configuration item in the following order:
 
 1. System property
 2. Environment variable
