@@ -17,7 +17,7 @@ The following options are available in the standalone mode (`java --jar gitbucke
 - `--temp_dir=[TEMP_DIR]`
   - Used as the [temporary directory for the jetty application context](https://www.eclipse.org/jetty/documentation/9.3.x/ref-temporary-directories.html). This is the directory into which the `gitbucket.war` file is unpacked, the source files are compiled, etc. If given this parameter **must** match the path of an existing directory or the application will quit reporting an error; if not given the path used will be a `tmp` directory inside the gitbucket home.
 - `--plugin_dir=[PLUGIN_DIR]`
-  - Extra directory for plugins (default is undefined). Mainly used for the plugin development.
+  - Extra directory for plugins. Mainly used for the plugin development (default is undefined).
 - `--validate_password`
   - Whether to validate password, if false you can use any chars in password (default is true).
 
