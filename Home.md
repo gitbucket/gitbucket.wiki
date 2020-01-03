@@ -16,9 +16,10 @@ Welcome to the GitBucket wiki!
  * [[Complete Ubuntu installation guide (Tomcat, MySQL, Apache reverse proxy)|Installation-on-ubuntu-16.04-with-oracle_java8---tomcat8---mysql---proper-apache_proxy]]
  * [[Install as a systemd Service]]
  * [[Importing existing repos]] (migration guide)
+
 ## 2. Configuration
 
- * [[Configure from command line]]
+ * [[Basic configurations]]
  * [[External database configuration]]
  * [[Enabling SSH access to repository]]
  * [[LDAP Authentication Settings]]
