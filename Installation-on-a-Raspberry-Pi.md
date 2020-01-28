@@ -56,7 +56,7 @@ Copy these lines into gitbucket.service file
     Restart=on-failure
     RestartSec=10
 
-    [Install]`
+    [Install]
     WantedBy=multi-user.target
 
 
