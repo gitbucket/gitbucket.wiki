@@ -40,7 +40,36 @@ See also https://developers.google.com/identity/protocols/OpenIDConnect.
 
 ### Azure AD
 
-(This may work. Please feel free to write instructions, anyone)
+Set up the Azure AD identity provider:
+
+1. In the Azure Active Directory admin center, go to `Overview` and copy the `Tenant ID` for later use below
+1. From the `App registrations` pane, click `New registration`
+1. Enter the following info:
+    - Name: (e.g. "GitBucket")
+    - Supported account types: single tenant, all tenants, or global
+    - Redirect URI: `http://localhost:8080/signin/oidc`
+1. Click `Register`
+1. From the `Overview` pane, copy the `Application (client) ID` and save it for use below
+1. From the `Certificates & secrets` pane, click `New client secret` and enter the following info:
+    - Description: (e.g. "WebApp Server")
+    - Expires: 1 year, 2 years, or never
+1. Copy the automatically-generated key under the `Value` column for later use below
+1. From the `Token configuration` pane, click `Add optional claim`, and select the following:
+    - Token type: ID
+    - Claim: email
+1. Click the `Add` button
+
+Set up GitBucket:
+
+1. Sign in as an administrator
+1. Open `System settings` and click the `Authentication` tab
+1. Check `OpenID Connect` and enter the following:
+    - Issuer: `https://sts.windows.net/[tenant-id-from-the-first-step]/` (make sure to include the trailing slash)
+    - Client ID: use the client ID copied from step 5
+    - Client secret: use the generated key from step 7
+    - Expected signature algorithm: RS256
+1. Sign out.
+1. Sign in with OpenID Connect.
 
 ### Keycloak
 
