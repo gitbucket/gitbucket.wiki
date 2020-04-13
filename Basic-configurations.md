@@ -1,6 +1,6 @@
 ## CLI options
 
-The following options are available in the standalone mode (`java --jar gitbucket.war`):
+The following options are available in the standalone mode (`java -jar gitbucket.war`):
 
 - `--gitbucket.home=[DATA_DIR]`
   - Data directory of this GitBucket instance (default is `~/.gitbucket`).
