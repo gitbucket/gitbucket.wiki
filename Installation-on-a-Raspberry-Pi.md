@@ -29,7 +29,7 @@ In order to set up a systemd Service we need to create a dedicated system-user f
 
 ### 4. Download latest GitBucket from Github
 
-`sudo wget https://github.com/gitbucket/gitbucket/releases/download/4.32.0/gitbucket.war`
+`sudo wget https://github.com/gitbucket/gitbucket/releases/download/4.33.0/gitbucket.war`
 
 
 ### 5. Set permissions for user gitbucket
