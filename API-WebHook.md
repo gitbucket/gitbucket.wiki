@@ -42,8 +42,8 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
    * [List commits on a pull request](https://developer.github.com/v3/pulls/#list-commits-on-a-pull-request)
    * [Get if a pull request has been merged](https://developer.github.com/v3/pulls/#get-if-a-pull-request-has-been-merged) (since v4.30)
  * Repositories
-   * [List your repositories](https://developer.github.com/v3/repos/#list-your-repositories)
-   * [List user repositories](https://developer.github.com/v3/repos/#list-user-repositories)
+   * [List repositories for the authenticated user](https://developer.github.com/v3/repos/#list-repositories-for-the-authenticated-user)
+   * [List repositories for a user](https://developer.github.com/v3/repos/#list-repositories-for-a-user)
    * [List organization repositories](https://developer.github.com/v3/repos/#list-organization-repositories)
    * [Get](https://developer.github.com/v3/repos/#get)
    * [Create](https://developer.github.com/v3/repos/#create)
