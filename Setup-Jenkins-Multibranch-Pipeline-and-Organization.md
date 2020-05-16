@@ -6,6 +6,7 @@ This page shows how to setup Jenkins Multibranch Pipeline jobs and Organization 
 - Jenkins is running.
 - Jenkins can access to GitBucket without port number and context path, such as `http://gitbucket.example.com`.
 - Jenkins Multibranch Pipeline is installed.
+- Github Branch Source Plugin
 
 ## Creating a Multibranch Pipeline job
 
