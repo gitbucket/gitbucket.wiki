@@ -11,9 +11,9 @@ This page shows how to setup Jenkins Multibranch Pipeline jobs and Organization 
 To clarify the above, the requirements on the "Base URL", are **very** strict. 
   - "Base URL" is in root -> System Administration -> System Settings
   - A value must be provided, otherwise it will default to localhost in URLs, which won't work for webhooks
-  - You **MUST** start Gitbucket with a custom "port" of 80 as documented [here](https://github.com/gitbucket/gitbucket/wiki/Basic-configurations#cli-options) 
-  - Jenkins **MUST** reach Gitbucket on port 80, it cannot go through a port mapping
-  - You **MUST NOT** start Gitbucket with a custom "prefix" as documented [here](https://github.com/gitbucket/gitbucket/wiki/Basic-configurations#cli-options)
+  - You **MUST** start Gitbucket with a custom "port" of 80 as documented [here](https://github.com/gitbucket/gitbucket/wiki/Basic-configurations#cli-options).  [Issue](https://github.com/gitbucket/gitbucket/issues/2171#issuecomment-431708642) 
+  - Jenkins **MUST** reach Gitbucket on port 80, it cannot go through a port mapping.
+  - You **MUST NOT** start Gitbucket with a custom "prefix" as documented [here](https://github.com/gitbucket/gitbucket/wiki/Basic-configurations#cli-options).  [Issue](https://github.com/gitbucket/gitbucket/issues/2171#issuecomment-431708642)
 
 These requirements mostly stem from certain assumptions and nuances of the Github plugin on Jenkins. For example, the plugin erroneously strips off custom ports from URL's when trying to reach Gitbucket. Also, the plugin performs URL matching on webhooks, and the webhook URL has to be an exact match of the repo URL the plugin discovered previously. There are other contributing behaviors as well. If these limitations render your use-case impossible (such as you require custom port mappings), please open a ticket. 
 
