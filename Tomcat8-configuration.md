@@ -1,8 +1,37 @@
 ## Tomcat depended configuration for gitbucket
 I will add more info as i discover (@skullwritter)
+
+### location in ubuntu of `catalina.properties`
+`/var/lib/tomcat8/conf/catalina.properties`
+
 ### Max Size Upload
 
-To set Maximum file upload, add to the end of catalina.properties
+To set Maximum file upload, add to the end of `catalina.properties`
 
 `gitbucket.maxFileSize=(Size in KB)`
 
+### Upload Timeout
+
+To Set the Upload Timeout, add to the end of `catalina.properties`
+
+`gitbucket.UploadTimeout=(time*1000)` (the 1000 is the time in milliseconds)
+
+### GitBucket Home 
+(i do not recommend changing this if you don't know what is does)
+
+to change the gitbucket home, add to the end of `catalina.properties`
+
+`gitbucket.home=(DIR)`
+
+the rest of the configurations, as showed above, are in the same aspect as shown
+
+### configuration parameters
+
+the configurations that you can configure in the catalina.properties are:
+```
+gitbucket.maxFileSize
+gitbucket.UploadTimeout
+gitbucket.home
+gitbucket.pluginDir
+gitbucket.validate.password
+```
