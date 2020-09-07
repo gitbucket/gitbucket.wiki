@@ -62,6 +62,7 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
      * [List commits](https://developer.github.com/v3/repos/commits/#list-commits) (since v4.34)
      * [Get a single commit](https://developer.github.com/v3/repos/commits/#get-a-single-commit) (since v4.17)
    * Contents
+     * [Get a repository README](https://docs.github.com/en/rest/reference/repos#get-a-repository-readme) (since v4.35.0)
      * [List all contents of a file or directory in this repository](https://developer.github.com/v3/repos/contents/#get-contents) (since v4.3)
      * [Create a file](https://developer.github.com/v3/repos/contents/#create-a-file) (since v4.31)
      * [Update a file](https://developer.github.com/v3/repos/contents/#update-a-file) (since v4.31)
