@@ -24,6 +24,7 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
    * Comments
      * [List comments on an issue](https://developer.github.com/v3/issues/comments/#list-comments-on-an-issue)
      * [Get an issue comment](https://docs.github.com/en/rest/reference/issues#get-an-issue-comment) (since v4.35.0)
+     * [Update an issue comment](https://docs.github.com/en/rest/reference/issues#update-an-issue-comment) (since v4.35.0)
      * [Create A Comment](https://developer.github.com/v3/issues/comments/#create-a-comment)
    * Labels
      * [List all labels for this repository](https://developer.github.com/v3/issues/labels/#list-all-labels-for-this-repository) (since v3.11)
