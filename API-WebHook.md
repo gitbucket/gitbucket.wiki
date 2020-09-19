@@ -76,6 +76,12 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
      * [List collaborators](https://developer.github.com/v3/repos/collaborators/#list-collaborators) (since v4.3)
      * [Add user as a collaborator](https://developer.github.com/v3/repos/collaborators/#add-user-as-a-collaborator) (since v4.30)
      * [Remove user as a collaborator](https://developer.github.com/v3/repos/collaborators/#remove-user-as-a-collaborator) (since v4.30)
+   * Webhooks
+     * [List repository webhooks](https://docs.github.com/en/rest/reference/repos#list-repository-tags) (since v4.35.0)
+     * [Create a repository webhook](https://docs.github.com/en/rest/reference/repos#create-a-repository-webhook) (since v4.35.0)
+     * [Get a repository webhook](https://docs.github.com/en/rest/reference/repos#get-a-repository-webhook) (since v4.35.0)
+     * [Update a repository webhook](https://docs.github.com/en/rest/reference/repos#update-a-repository-webhook) (since v4.35.0)
+     * [Delete a repository webhook](https://docs.github.com/en/rest/reference/repos#delete-a-repository-webhook) (since v4.35.0)
  * Users
    * [Get a single user](https://developer.github.com/v3/users/#get-a-single-user)
    * [Get the authenticated user](https://developer.github.com/v3/users/#get-the-authenticated-user)
