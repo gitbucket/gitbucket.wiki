@@ -40,7 +40,9 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
      * [Remove all labels from an issue](https://developer.github.com/v3/issues/labels/#remove-all-labels-from-an-issue) (since v4.30)
    * Milestones
      * [List milestones](https://docs.github.com/en/rest/reference/issues#list-milestones) (since v4.35.0)
+     * [Create a milestone](https://docs.github.com/en/rest/reference/issues#create-a-milestone) (since v4.35.0)
      * [Get a milestone](https://docs.github.com/en/rest/reference/issues#get-a-milestone) (since v4.35.0)
+     * [Update a milestone](https://docs.github.com/en/rest/reference/issues#update-a-milestone) (since v4.35.0)
      * [Delete a milestone](https://docs.github.com/en/rest/reference/issues#delete-a-milestone) (since v4.35.0)
  * Pull Requests
    * [List pull requests](https://developer.github.com/v3/pulls/#list-pull-requests)
