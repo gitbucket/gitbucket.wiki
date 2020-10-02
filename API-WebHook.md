@@ -46,8 +46,9 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
      * [Delete a milestone](https://docs.github.com/en/rest/reference/issues#delete-a-milestone) (since v4.35.0)
  * Pull Requests
    * [List pull requests](https://developer.github.com/v3/pulls/#list-pull-requests)
-   * [Get a single pull request](https://developer.github.com/v3/pulls/#get-a-single-pull-request)
    * [Create a pull request](https://developer.github.com/v3/pulls/#create-a-pull-request) (since v4.30)
+   * [Get a single pull request](https://developer.github.com/v3/pulls/#get-a-single-pull-request)
+   * [Update a pull request](https://docs.github.com/en/rest/reference/pulls#update-a-pull-request) (since v4.35.0)
    * [List commits on a pull request](https://developer.github.com/v3/pulls/#list-commits-on-a-pull-request)
    * [Get if a pull request has been merged](https://developer.github.com/v3/pulls/#get-if-a-pull-request-has-been-merged) (since v4.30)
    * [Merge a pull request](https://docs.github.com/en/rest/reference/pulls#merge-a-pull-request) (since v4.35.0)
