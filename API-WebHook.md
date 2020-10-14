@@ -68,6 +68,10 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
    * Branches
      * [List all branches for this repository](https://developer.github.com/v3/repos/branches/#list-branches) (since v4.3)
      * [Get branch](https://developer.github.com/v3/repos/branches/#get-branch) (since v4.30)
+     * [Get branch protection](https://docs.github.com/en/rest/reference/repos#get-branch-protection) (since v4.35.0)
+     * [Delete branch protection](https://docs.github.com/en/rest/reference/repos#delete-branch-protection) (since v4.35.0)
+     * [Get status checks protection](https://docs.github.com/en/rest/reference/repos#get-status-checks-protection) (since v4.35.0)
+     * [Get all status check contexts](https://docs.github.com/en/rest/reference/repos#get-all-status-check-contexts) (since v4.35.0)
    * Commits
      * [List commits](https://developer.github.com/v3/repos/commits/#list-commits) (since v4.34)
      * [List branches for HEAD commit](https://docs.github.com/en/rest/reference/repos#list-branches-for-head-commit) (since v4.35.0)
