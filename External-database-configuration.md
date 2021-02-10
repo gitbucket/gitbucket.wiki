@@ -93,6 +93,7 @@ SELECT setval('milestone_milestone_id_seq', (select max(milestone_id) + 1 from m
 SELECT setval('issue_comment_comment_id_seq', (select max(comment_id) + 1 from issue_comment));
 SELECT setval('ssh_key_ssh_key_id_seq', (select max(ssh_key_id) + 1 from ssh_key));
 SELECT setval('priority_priority_id_seq', (select max(priority_id) + 1 from priority));
+SELECT setval('release_asset_release_asset_id_key', (select max(release_asset_id) + 1 from release_asset));
 
 -- GitBucket 4.33.0 or before
 SELECT setval('activity_activity_id_seq', (select max(activity_id) + 1 from activity));
