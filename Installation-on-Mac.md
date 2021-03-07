@@ -2,19 +2,17 @@
 
 ```
 $ brew install gitbucket
-==> Downloading https://github.com/takezoe/gitbucket/releases/download/1.10/gitbucket.war
+==> Downloading https://github.com/gitbucket/gitbucket/releases/download/4.35.3/gitbucket.war
 ######################################################################## 100.0%
 ==> Caveats
 Note: When using launchctl the port will be 8080.
 
-To have launchd start gitbucket at login:
-    ln -sfv /usr/local/opt/gitbucket/*.plist ~/Library/LaunchAgents
-Then to load gitbucket now:
-    launchctl load ~/Library/LaunchAgents/homebrew.mxcl.gitbucket.plist
-Or, if you don't want/need launchctl, you can just run:
-    java -jar /usr/local/opt/gitbucket/libexec/gitbucket.war
+To have launchd start gitbucket now and restart at login:
+  brew services start gitbucket
+Or, if you don't want/need a background service you can just run:
+  java -jar /usr/local/opt/gitbucket/libexec/gitbucket.war
 ==> Summary
-/usr/local/Cellar/gitbucket/1.10: 3 files, 42M, built in 11 seconds
+🍺  /usr/local/Cellar/gitbucket/4.35.3: 4 files, 50MB, built in 5 seconds
 ```
 
 ## Manual Installation
