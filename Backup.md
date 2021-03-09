@@ -179,6 +179,13 @@ tar -cf $BACKUP_FOLDER/data.tar $GITBUCKET_DATA/data > /dev/null 2>&1
 gzip -f $BACKUP_FOLDER/data.tar > /dev/null
 
 #
+# Export the gist directory
+# 
+echo "Gist backup"
+tar -cf $BACKUP_FOLDER/gist.tar $GITBUCKET_DATA/gist > /dev/null 2>&1
+gzip -f $BACKUP_FOLDER/gist.tar > /dev/null
+
+#
 # Then let's do a final update
 # 
 echo "Update repositories: phase 2"
