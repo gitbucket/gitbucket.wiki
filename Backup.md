@@ -64,7 +64,10 @@ fi
 
 GITBUCKET_DATA=$1
 BACKUP_FOLDER=$2
-GITBUCKET_DB_BACKUP_URL=$3
+GITBUCKET_URL=$3
+GITBUCKET_TOKEN=$4
+
+GITBUCKET_DB_BACKUP_URL=$3/api/v3/plugins/database/backup
 
 gitbucketRepositoriesFolder=$GITBUCKET_DATA/repositories
 repositoriesFolderNameSize=${#gitbucketRepositoriesFolder}
@@ -159,8 +162,11 @@ echo "Update repositories: phase 1, terminated"
 if [ "$GITBUCKET_DB_BACKUP_URL" != "" ]
 then
     echo "Database backup"
-    curl $GITBUCKET_DB_BACKUP_URL > /dev/null
-    cp -f $GITBUCKET_DATA/gitbucket-database-backup.zip $BACKUP_FOLDER > /dev/null
+    echo "HTTP POST $GITBUCKET_DB_BACKUP_URL"
+    db_backup_zip_name=$(curl --silent --show-error --fail -X POST -H "Authorization: token $GITBUCKET_TOKEN" $GITBUCKET_DB_BACKUP_URL)
+    db_backup_zip=$GITBUCKET_DB_BACKUP_SOURCE/$db_backup_zip_name
+    echo "Copying $db_backup_zip to $BACKUP_FOLDER"
+    cp $db_backup_zip $BACKUP_FOLDER
 else
     echo "No database URL provided, skipping database backup"
 fi
