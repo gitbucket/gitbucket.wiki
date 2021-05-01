@@ -32,9 +32,11 @@ where
 
 ## Using from Windows
 
-I tested this script on windows using a msysgit installation (one copy of one coming bundled with [Sourcetree git client](https://www.sourcetreeapp.com/)).
+Below is a basic script that runs backup.sh in an msys2/msysgit environment (Such as the one included with the [Sourcetree git client](https://www.sourcetreeapp.com/)).
 
 Here is a `backup.bat` file that could be launched on the server hosting GitBucket
+
+Please note this script is primarily for demonstrating what all should be included in a backup, and shouldn't be relied upon in production environments.
 
 ```bat
 @ECHO OFF
