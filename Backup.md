@@ -37,15 +37,25 @@ I tested this script on windows using a msysgit installation (one copy of one co
 Here is a `backup.bat` file that could be launched on the server hosting GitBucket
 
 ```bat
-@echo off
-
-REM Go to script directory
+@ECHO OFF
 CD /D %~dp0
 
-REM Add all msyggit commands in the path (bash, git,
-SET PATH=D:\tools\portable-git-1.9.5\bin;%PATH%
+REM Set your paths here
+SET GitBucket_Path=
+SET Backup_Path=
+SET Gitbucket_API_Token=
+SET Server_Root=
 
-bash backup.sh d:\gitbucket\work e:\backup\gitbucket http://localhost:8080/database/backup
+REM Use this only if msys isn't part of PATH already
+REM SET PATH=C:\path\to\msys\bin;%PATH%
+
+REM Coerce windows paths into linux ones
+SET GitBucket_Path=%GitBucket_Path:\=/%
+SET GitBucket_Path=%GitBucket_Path:C:=/c%
+SET Backup_Path=%Backup_Path:\=/%
+SET Backup_Path=%Backup_Path:C:=/c%
+
+bash backup.sh %GitBucket_Path% %Backup_Path% %Server_Root% %Gitbucket_API_Token%
 ```
 
 ## Backup script
@@ -164,7 +174,7 @@ then
     echo "Database backup"
     echo "HTTP POST $GITBUCKET_DB_BACKUP_URL"
     db_backup_zip_name=$(curl --silent --show-error --fail -X POST -H "Authorization: token $GITBUCKET_TOKEN" $GITBUCKET_DB_BACKUP_URL)
-    db_backup_zip=$GITBUCKET_DB_BACKUP_SOURCE/$db_backup_zip_name
+    db_backup_zip=$GITBUCKET_DATA/backup/$db_backup_zip_name
     echo "Copying $db_backup_zip to $BACKUP_FOLDER"
     cp $db_backup_zip $BACKUP_FOLDER
 else
