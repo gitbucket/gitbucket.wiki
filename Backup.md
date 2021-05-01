@@ -1,42 +1,35 @@
-# GitBucket backup
+# GitBucket Backup Script
 
-The following page describes an example of a possible [backup script](https://github.com/takezoe/gitbucket/wiki/Backup#backup-script) for your GitBucket installation.
+The following page describes an example of a possible [backup script](https://github.com/gitbucket/gitbucket/wiki/Backup#backup-script) for your GitBucket installation. Both the Windows and bash scripts need to be run on the machine running GitBucket.
 
-Feel free to inspire from it.
+**Notice**: This script is primarily for demonstrating what all should be included in a backup. It is not regularly updated or maintained, and as such, shouldn't be relied on in mission-critical situations.
 
-## What it does?
+## Purpose
 
 The backup of a GitBucket installation should be consistent between the database state and the state of the git repositories.
 
 Of course the most important to keep is probably the git repositories, but hey if you need sometime to recover it would be cool that all PRs, issues, references and so on are in synch with the backups of the repositories no?
 
-The provided [backup script](https://github.com/takezoe/gitbucket/wiki/Backup#backup-script) tries to minimise as much as possible the time between the database backup and a clean stage of all repositories by doing the following steps:
+The script minimises the time between the database backup and a clean stage of all repositories by doing the following steps:
 
 - clone all repositories into a backup folder (creating only non already existing ones)
 - update all repositories
 - make a database backup
 - update again all repositories
 
-## Using backup.sh
+## backup.sh Syntax
 
-How to use the provided [backup script](https://github.com/takezoe/gitbucket/wiki/Backup#backup-script)?
+`bash backup.sh [-v] GITBUCKET_HOME BACKUP_FOLDER GITBUCKET_ROOT_URL GITBUCKET_API_TOKEN`
 
-`bash backup.sh [-v] GITBUCKET_HOME BACKUP_FOLDER [Database backup URL]`
+- -v: Verbose, when used the script will output more about what it is doing. Optional
+- GITBUCKET_HOME: Full path to your GitBucket data folder. By default it might be `~/.gitbucket`
+- BACKUP_FOLDER: Full path to the folder into which you would like the backup to be done
+- GITBUCKET_ROOT_URL: Full root URL of your GitBucket installation. (see [PR-845](https://github.com/gitbucket/gitbucket/pull/845))
+- GITBUCKET_API_TOKEN: API token, used to authenticate the database backup request
 
-where
-
-- -v: stands for verbose, when used the script will output more about what it is doing. Optional
-- GITBUCKET_HOME: is the full path to your GitBucket data folder. By default it might be `~/.gitbucket`
-- BACKUP_FOLDER: is the full path to the folder into which you would like the backup to be done
-- Database backup URL: it is the full URL that forces GitBucket installation to perform a database export (see [PR-845](https://github.com/takezoe/gitbucket/pull/845)). This parameter is optional ; thus if it is omitted then no database export will be done.
-
-## Using from Windows
+## Windows Usage
 
 Below is a basic script that runs backup.sh in an msys2/msysgit environment (Such as the one included with the [Sourcetree git client](https://www.sourcetreeapp.com/)).
-
-Here is a `backup.bat` file that could be launched on the server hosting GitBucket
-
-Please note this script is primarily for demonstrating what all should be included in a backup, and shouldn't be relied upon in production environments.
 
 ```bat
 @ECHO OFF
@@ -61,10 +54,7 @@ SET Backup_Path=%Backup_Path:C:=/c%
 bash backup.sh %GitBucket_Path% %Backup_Path% %Server_Root% %Gitbucket_API_Token%
 ```
 
-## Backup script
-
-This is an example of backup script
-
+## Backup Script
 ```bash
 #!/bin/bash
 
