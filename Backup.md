@@ -51,8 +51,9 @@ REM SET PATH=C:\path\to\msys\bin;%PATH%
 
 REM Coerce windows paths into linux ones
 SET GitBucket_Path=%GitBucket_Path:\=/%
-SET GitBucket_Path=%GitBucket_Path:C:=/c%
 SET Backup_Path=%Backup_Path:\=/%
+REM If these are on a drive other than C, change both letters in 'C:=/c'
+SET GitBucket_Path=%GitBucket_Path:C:=/c%
 SET Backup_Path=%Backup_Path:C:=/c%
 
 bash backup.sh %GitBucket_Path% %Backup_Path% %Server_Root% %Gitbucket_API_Token%
