@@ -98,6 +98,15 @@ Otherwise you should second-guess the ADMIN:ADMIN credentials being set below.
 
     echo 'JAVA_HOME=/usr/lib/jvm/oracle-java8-jdk-amd64' >> /etc/default/tomcat
 
+#### tomcat9:
+
+If installing using tomcat9 running as a systemd service, `/etc/default/tomcat9` is **not** sourced by default (it's part of the catalina startup scripts only). You can fix this by creating `/lib/systemd/system/tomcat9.service.d/override.conf`:
+
+    [Service]
+    
+    # Configuration
+    EnvironmentFile=/etc/default/tomcat9
+
 ### mysql installation and base configuration, gitbucket user/database creation
 
 Not all packages are necessary, mytop/mysqltuner/percona-toolkit can be omitted.
@@ -157,6 +166,18 @@ How to setup mysqldump will not be covered here.
       password = "YOUR_GITBUCKET_DB_PASSWORD"
     }
     EOF
+
+#### tomcat9:
+If installing with tomcat9 using systemd, tomcat will be sandbox into only having write access to certain paths (`/etc/tomcat9`, `/var/log/tomcat9`, and `/var/lib/tomcat9`). This means gitbucket will not be able to write to `/var/gitbucket`. Fix this by adding to your systemd override `/lib/systemd/system/tomcat9.service.d/override.conf`:
+
+    [Service]
+    
+    # Configuration
+    EnvironmentFile=/etc/default/tomcat9
+
+    ReadWritePaths=/var/gitbucket
+
+### continue install
 
     service tomcat8 restart  ## upon first deployment, the gitbucket.conf gets created, i believe
     cat /var/gitbucket/gitbucket.conf  ## have a look at it. fix base_url and ssh_host, where needed
