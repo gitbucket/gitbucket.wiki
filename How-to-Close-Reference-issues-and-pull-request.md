@@ -18,7 +18,7 @@ It is also possible to close several issues in the same commit: just repeat seve
 
 # Closing Pull Request
 
-Not yet available in version `3.4
+Not yet available in version `3.4`
 
 # Referencing Issues and Pull Requests
 
