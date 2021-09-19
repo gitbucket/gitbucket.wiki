@@ -240,7 +240,7 @@ How to set up `logrotate` so your logfile will not run amok, is not covered here
     #open the logs mentioned at article beginning tailed in other console windows to see what happens when you do these:
     service mysql restart
     service tomcat8 restart
-    service apache2 resatrt
+    service apache2 restart
     # all this should work, else look what went wrong in the specific log
     # browser: http://YOUR.SERVER.NAME
 
