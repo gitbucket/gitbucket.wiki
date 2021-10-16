@@ -4,10 +4,22 @@ The following options are available in the standalone mode (`java -jar gitbucket
 
 - `--gitbucket.home=[DATA_DIR]`
   - Data directory of this GitBucket instance (default is `~/.gitbucket`).
-- `--port=[NUMBER]`
-  - Port number in the standalone mode (default is 8080).
+- `--connectors=[HTTP,HTTPS]` (since v4.37.0)
+  - Comma separated list of connectors to activate, accepted values are `http` and `https`; case-insensitive, defaults to `http`.
 - `--host=[HOSTNAME]`
   - Host name in the standalone mode.
+- `--port=[NUMBER]`
+  - Port number in the standalone mode (default is 8080).
+- `--secure_port=[NUMBER]` (since v4.37.0)
+  - Port number to use with HTTPS; defaults to `8443`.
+- `--key_store_path=[KEY_STORE_PATH]` (since v4.37.0)
+  - Path to a supported key store (JKS, P12) used by the HTTPS connector.
+- `--key_store_password=[KEY_STORE_PASSWORD]` (since v4.37.0)
+  - Password for the key store.
+- `--key_manager_password=[KEY_MANAGER_PASSWORD]` (since v4.37.0)
+  - Password for the private key.
+- `--redirect_https=[REDIRECT_HTTPS]` (since v4.37.0)
+  - Boolean, whether to redirect all HTTP request to the HTTPS handler; defaults to `false`.
 - `--prefix=[CONTEXTPATH]`
   - Context path in the standalone mode (default is /).
 - `--max_file_size=[MAX_FILE_SIZE]`
@@ -29,16 +41,22 @@ $ java --gitbucket.home=/data/gitbucket -jar gitbucket.war
 
 Most of these options can be given via environment variables or system properties. Environment variables are convenient for configuring GitBucket when you run it in a docker container.
 
-|CLI options        |Environment variable       |System property            |
-|-------------------|---------------------------|---------------------------|
-|--gitbucket.home   |GITBUCKET_HOME             |gitbucket.home             |
-|--port             |GITBUCKET_PORT             |-                          |
-|--host             |GITBUCKET_HOST             |-                          |
-|--prefix           |GITBUCKET_PREFIX           |-                          |
-|--max_file_size    |GITBUCKET_MAXFILESIZE      |gitbucket.maxFileSize      |
-|--upload_timeout   |GITBUCKET_UPLOADTIMEOUT    |gitbucket.UploadTimeout    |
-|--temp_dir         |GITBUCKET_TEMPDIR          |gitbucket.tempDir          |
-|--plugin_dir       |GITBUCKET_PLUGINDIR        |gitbucket.pluginDir        |
+|CLI options              |Environment variable              |System property            |
+|-------------------------|----------------------------------|---------------------------|
+|--gitbucket.home         |GITBUCKET_HOME                    |gitbucket.home             |
+|--connectors             |GITBUCKET_CONNECTORS              |-                          |
+|--host                   |GITBUCKET_HOST                    |-                          |
+|--port                   |GITBUCKET_PORT                    |-                          |
+|--secure_port            |GITBUCKET_SECUREPORT              |-                          |
+|--key_store_path         |GITBUCKET_KEYSTOREPATH            |-                          |
+|--key_store_password     |GITBUCKET_KEYSTOREPASSWORD        |-                          |
+|--key_manager_password   |GITBUCKET_KEYMANAGERPASSWORD      |-                          |
+|--redirect_https         |GITBUCKET_REDIRECTHTTPS           |-                          |
+|--prefix                 |GITBUCKET_PREFIX                  |-                          |
+|--max_file_size          |GITBUCKET_MAXFILESIZE             |gitbucket.maxFileSize      |
+|--upload_timeout         |GITBUCKET_UPLOADTIMEOUT           |gitbucket.UploadTimeout    |
+|--temp_dir               |GITBUCKET_TEMPDIR                 |gitbucket.tempDir          |
+|--plugin_dir             |GITBUCKET_PLUGINDIR               |gitbucket.pluginDir        |
 
 ```bash
 # System property
