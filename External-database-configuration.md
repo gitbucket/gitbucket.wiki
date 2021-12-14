@@ -80,10 +80,18 @@ If you have existing data in embedded H2 database, you can move your data to ext
 3. Setup the external database and update `GITBUCKET_HOME/database.conf` as mentioned above and reboot GitBucket
 4. Import an exported SQL file into the configured external database at the administration console
 
-If you fail to import a SQL file, try to import it into your database directory. For example, you can import an exported SQL file using `mysql` command in MySQL as:
+If you fail to import a SQL file, try to import it into your database directory. 
 
-```
+For example, you can import an exported SQL file using `mysql` command in MySQL as:
+
+```sh
 $ mysql -u root -p gitbucket < gitbucket-export-xxxxxxxx.sql
+```
+
+For postgres use:
+```sh
+sudo su - postgres
+psql gitbucket < gitbucket-export-xxxx.sql
 ```
 
 ### MySQL
