@@ -42,11 +42,27 @@ ALTER  USER 'testuser'@'localhost' IDENTIFIED  WITH  mysql_native_password  BY '
 
 ### PostgreSQL 9.5 (or higher)
 
+Prerequisites:
+Create database and user with login rights, for example using the postgres commandline tool.
+Login in into postgres commandline tool.
+
+```sh
+sudo su - postgres
+psql
+```
+
+```sql
+CREATE DATABASE gitbucket;
+CREATE USER gitbucket_user WITH ENCRYPTED PASSWORD 'YOUR_PASSWORD!';
+GRANT ALL PRIVILEGES ON DATABASE gitbucket TO gitbucket_user;
+GRANT CONNECT ON database gitbucket to gitbucket_user;
+```
+
 ```
 db {
   url = "jdbc:postgresql://localhost/gitbucket"
-  user = "test"
-  password = "test"
+  user = "gitbucket_user"
+  password = "YOUR_PASSWORD!"
 }
 ```
 
