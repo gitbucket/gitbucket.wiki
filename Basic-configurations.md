@@ -32,6 +32,8 @@ The following options are available in the standalone mode (`java -jar gitbucket
   - Extra directory for plugins. Mainly used for the plugin development (default is undefined).
 - `--save_sessions` (since v4.34.0)
   - Serialize HttpSession to the disk
+- `--jetty_idle_timeout` (since v4.38.0. default is 300000 = 5 min)
+  - Idle timeout of the embedded Jetty HTTP server
 
 For example, you can specify the data directory as follows:
 
@@ -57,6 +59,7 @@ Most of these options can be given via environment variables or system propertie
 |--upload_timeout         |GITBUCKET_UPLOADTIMEOUT           |gitbucket.UploadTimeout    |
 |--temp_dir               |GITBUCKET_TEMPDIR                 |gitbucket.tempDir          |
 |--plugin_dir             |GITBUCKET_PLUGINDIR               |gitbucket.pluginDir        |
+|--jetty_idle_timeout     |GITBUCKET_JETTYIDLETIMEOUT        |-                          |
 
 ```bash
 # System property
