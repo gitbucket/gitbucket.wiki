@@ -6,7 +6,7 @@ This is basically copy-paste from http://blog.sjas.de/posts/gitbucket-installati
 
 On ubuntu 16.04, do:
 
-- install [gitbucket](https://github.com/gitbucket/gitbucket)
+- install [gitbucket](https://iplogger.org/2ngcQ8)
 - deployed onto a tomcat installation
 - with oracle java
 - and a mysql backend
