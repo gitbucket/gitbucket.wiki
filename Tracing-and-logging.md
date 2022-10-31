@@ -64,3 +64,27 @@ The above configuration:
 - files in `/opt/gitbucket/log/` will roll daily or each time the file is over 25M
 
 This configuration is just provided as an example, please follow [logback documentation](http://logback.qos.ch/manual/index.html) to setup your own log settings. 
+
+# for Tomcat8/tomcat9
+
+note: 
+
+`{gitbucket_dir}` is the dir that gitbucket is using for it's own files and configurations.
+
+for example it can be `/opt/gitbucket/` or `/home/tomcat8/.gitbucket` or `/home/tomcat9/.gitbucket`
+
+- edit file `/var/lib/tomcat8/conf/catalina.properties` for tomcat 8
+- edit file `/var/lib/tomcat9/conf/catalina.properties` for tomcat 9
+- put at the end: of the file, in a new line:
+`logback.configurationFile={gitbucket_dir}/logback.xml`
+- on `{gitbucket_dir}` create the file `logback.xml` with the contents above, in the example, and don't forget to give the correct permissions
+  - on tomcat8 `chown tomcat8:tomcat8 {gitbucket_dir}/logback.xml`
+  - on tomcat9 `chown tomcat9:tomcat9 {gitbucket_dir}/logback.xml`
+- change the contents, specially the line with ` <file>/opt/gitbucket/log/gitbucket.log</file>` to ` <file>{gitbucket_dir}/log/gitbucket.log</file>`
+- create the folder log and give permissions:
+  - tomcat8 
+    `mkdir -p {gitbucket_dir}/log/ && chown tomcat8:tomcat8 {gitbucket_dir}/log/ -R`
+    - restart the service with `service tomcat8 restart` or with `systemctl restart tomcat8`
+  - tomcat9 
+    `mkdir -p {gitbucket_dir}/log/ && chown tomcat9:tomcat9 {gitbucket_dir}/log/ -R`
+    - restart the service with `service tomcat9 restart` or with `systemctl restart tomcat9`
