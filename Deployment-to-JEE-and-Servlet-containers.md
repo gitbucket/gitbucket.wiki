@@ -96,7 +96,15 @@ Start tomcat
 
 ## Tomcat 9
 
-*TODO*
+- install tomcat9
+- install java8 (not java 11 because of some issues, see: https://github.com/gitbucket/gitbucket/issues/3183)
+- `mkdir -p /home/tomcat9/.gitbucket`
+- `chown tomcat9:tomcat9 /home/tomcat9/.gitbucket`
+- deploy gitbucket.war into `/var/lib/tomcat9/webapps`
+- `service tomcat9 restart`
+
+if the service is not enabled (tomcat9)
+- `systemctl enable tomcat9`
 
 ## Jetty 9
 
