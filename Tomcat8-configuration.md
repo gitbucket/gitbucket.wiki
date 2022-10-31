@@ -1,5 +1,5 @@
 ## Tomcat depended configuration for gitbucket
-I will add more info as i discover (@skullwritter)
+I will add more info as i discover (@tlcd96)
 
 ### location in ubuntu of `catalina.properties`
 `/var/lib/tomcat8/conf/catalina.properties`
