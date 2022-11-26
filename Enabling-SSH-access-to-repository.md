@@ -1,6 +1,8 @@
 ## Configuration
 
-You can enable SSH for Git access at the system settings page. A hostname and a port number which are used for SSH access are required.
+You can enable SSH for Git access at the system settings page. **SSH bind host** and **SSH bind port** which are used for SSH access are required.
+
+You can set **SSH public host** and **SSH public port** if you want to use diffrenet hostname and port number by having a proxy server in fron of GitBucket.
 
 ![SSH configuration](ssh_configuration1.png)
 
