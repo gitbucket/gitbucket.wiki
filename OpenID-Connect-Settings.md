@@ -77,16 +77,17 @@ Setup your Keycloak:
 
 1. Create a new Client on your Keycloak.
     - Client ID: `gitbucket`
-    - Client Protocol: openid-connect
-    - Access Type: confidential
-    - Valid Redirect URIs: `http://localhost:8080/signin/oidc`
+    - Client Protocol: OpenID Connect
+    - Valid redirect URIs: `http://localhost:8080/signin/oidc`
+    - Valid post logout redirect URIs: `http://localhost:8080`
+    - Client authentication: On
 
 Setup your GitBucket:
 
 1. Sign in as an administrator.
 1. Open the system settings.
 1. Turn on OpenID Connect and enter the followings:
-    - Issuer: `https://keycloak.example.com/auth/realms/YOUR_REALM` (replace `keycloak.example.com` with your host name and `YOUR_REALM` with your realm)
+    - Issuer: `https://keycloak.example.com/realms/YOUR_REALM` (replace `keycloak.example.com` with your host name and `YOUR_REALM` with your realm)
     - Client ID: `gitbucket`
     - Client secret: See Credetials tab in Keycloak
     - Expected signature algorithm: RS256
