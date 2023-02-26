@@ -34,8 +34,10 @@ The following options are available in the standalone mode (`java -jar gitbucket
   - Serialize HttpSession to the disk
 - `--jetty_idle_timeout` (since v4.38.0. default is 300000 = 5 min)
   - Idle timeout of the embedded Jetty HTTP server
-- `--disable_cache` (since v4.39.0. default is false)
-  - Disable Git related caches
+- `--disable_cache` (since v4.39.0)
+  - Disable Git related caches (Use if you run GitBucket on multiple servers)
+- `--disable_news_feed` (since v4.39.0)
+  - Disable News Feed (Use if you run GitBucket on multiple servers)
 
 For example, you can specify the data directory as follows:
 
