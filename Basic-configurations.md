@@ -42,7 +42,7 @@ The following options are available in the standalone mode (`java -jar gitbucket
 For example, you can specify the data directory as follows:
 
 ```bash
-$ java --gitbucket.home=/data/gitbucket -jar gitbucket.war
+$ java -jar gitbucket.war --gitbucket.home=/data/gitbucket
 ```
 
 Most of these options can be given via environment variables or system properties. Environment variables are convenient for configuring GitBucket when you run it in a docker container.
