@@ -106,3 +106,5 @@ GitBucket does the followings on the OpenID Connect authentication:
     - If the username does not exist, create a user.
 1. Federate the user and the identity (i.e. the pair of `iss` and `sub` claim).
 1. Sign in as the user.
+
+To migrate existing users from password login to federated login, entries must be added to the ACCOUNT_FEDERATION table that map the issuer and subject (sub) to the account in the ACCOUNT table.
