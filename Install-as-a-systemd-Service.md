@@ -29,8 +29,17 @@ sudo useradd \
 sudo chown -R gitbucket:gitbucket /opt/gitbucket
 ```
 
-3. Change `gitbucket.service` to suit your needs. Especially line 18. Consult https://github.com/gitbucket/gitbucket/wiki 
-for further details.
+3. Change `gitbucket.service` to suit your needs. A basic file to get you going will be something like this:
+```[Unit]
+Description=Git hosting service
+
+[Service]
+User=gitbucket
+ExecStart=/usr/bin/java -jar /opt/gitbucket/gitbucket.war --host=0.0.0.0 --port=8080 --gitbucket.home=/opt/gitbucket/<data-dir>
+
+[Install]
+WantedBy=multi-user.target
+```
 
 4. Install the `systemd` service unit configuration file, reload the `systemd` daemon, and start GitBucket:
 ```bash
