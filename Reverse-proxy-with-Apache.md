@@ -9,6 +9,7 @@
     sudo a2enmod proxy
     sudo a2enmod proxy_http
 ```
+
 2. Add the following to your site configuration (`sudo nano /etc/apache2/sites-enabled/000-default.conf`) AFTER the default VirtualHost:
 ```
     <VirtualHost *:80>
@@ -19,9 +20,10 @@
     ProxyPass /gitbucket http://localhost:8080/gitbucket
     ProxyPassReverse /gitbucket http://localhost:8080/gitbucket
 ```
-You can also use %{SERVER_NAME} in place of localhost.
+
 3. Restart Apache:
 `sudo apache2 restart`
+
 4. Go to System Settings (http://localhost:8080/gitbucket/admin/system) and modify the Base URL to https://www.example.com/gitbucket
 
 > Note! Apache and GitBucket context paths must be equal:
