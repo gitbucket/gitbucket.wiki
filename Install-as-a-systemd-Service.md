@@ -7,7 +7,7 @@ Running as a Service
 --------------------
 
 Followings will be assumed:
- - Java 8 is running correctly with `/usr/bin/java`
+ - Java 17 is running correctly with `/usr/bin/java`
  - Install directory is `/opt/gitbucket`
  - The GitBucket (java) process will run as user `gitbucket` and group `gitbucket`, with UID and GID 555
  - A non-root user account that can use `sudo` to execute commands as `root` will be the example 
