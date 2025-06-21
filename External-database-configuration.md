@@ -56,6 +56,7 @@ CREATE DATABASE gitbucket;
 CREATE USER gitbucket_user WITH ENCRYPTED PASSWORD 'YOUR_PASSWORD!';
 GRANT ALL PRIVILEGES ON DATABASE gitbucket TO gitbucket_user;
 GRANT CONNECT ON database gitbucket to gitbucket_user;
+GRANT ALL ON SCHEMA public TO gitbucket_user; -- Required for postgresql >= 15
 ```
 
 ```
