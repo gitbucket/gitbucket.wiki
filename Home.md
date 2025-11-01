@@ -36,7 +36,7 @@ Welcome to the GitBucket wiki!
  * [[Setup Slack Integration]]
  * [How to create GitBucket plug-in](https://gitbucket.github.io/gitbucket-news/gitbucket/2015/06/29/how-to-create-plugin.html)
  * [[API/WebHook]]
- * [Community Plugins](https://gitbucket-plugins.github.io/)
+ * [[Community Plugins]]
 
 ## 4. Tips
 
