@@ -1,7 +1,6 @@
 FAQ
 ===
 
-  1. [Can I test GitBucket actually before installation?](#1-can-i-test-gitbucket-actually-before-installation)
   1. [What's default root username and password?](#2-whats-default-root-username-and-password)
   1. [What's limitation of password?](#3-whats-limitation-of-password)
   1. [Docker image?](#4-docker-image)
@@ -13,20 +12,11 @@ FAQ
   1. [How to reset admin password?](#10-how-to-reset-admin-password)
 
 -----
-## 1. Can I test GitBucket actually before installation?
-
-There are 2 online installations that demo GitBucket capabilities:
-
-- _Official demo site_: https://gitbucket.herokuapp.com/  
-This online demo site contains only the official GitBucket plugins. Login with `root` / `root`.
-- _Community demo site_: https://gitbucket-community.herokuapp.com/  
-This demo site contains mostly all known plugins ; i.e. the official ones + the ones delivered by the GitBucket community. Same login.
-
-## 2. What's default root username and password?
+## 1. What's default root username and password?
 
 root / root
 
-## 3. What's limitation of password?
+## 2. What's limitation of password?
 
 GitBucket has a limitation of password as below.
 
@@ -34,11 +24,11 @@ GitBucket has a limitation of password as below.
 
 If you use more strong password, GitBucket suggests to use external authorization system like LDAP.
 
-## 4. Docker image?
+## 3. Docker image?
 
 See https://github.com/gitbucket/gitbucket/wiki/Docker for more details.
 
-## 5. "Unsupported major.minor version 52.0" Error?
+## 4. "Unsupported major.minor version 52.0" Error?
 
 GitBucket requires Java8 or higher.
 
@@ -53,7 +43,7 @@ Exception in thread "main" java.lang.UnsupportedClassVersionError: org/eclipse/j
         ...
 ```
 
-## 6. ```gitbucket-gist-plugin``` doesn't work after upgrading to GitBucket 4.x
+## 5. ```gitbucket-gist-plugin``` doesn't work after upgrading to GitBucket 4.x
 
 If you had used [gitbucket-gist-plugin](https://github.com/gitbucket/gitbucket-gist-plugin) with GitBucket 3.x, it does not work after upgrading to GitBucket 4.x. Solution is below:
 
@@ -64,19 +54,19 @@ If you had used [gitbucket-gist-plugin](https://github.com/gitbucket/gitbucket-g
 
 See [[Connect to H2 database]] to know how to execute SQL on the GitBucket database.
 
-## 7. How to upgrade GitBucket?
+## 6. How to upgrade GitBucket?
 
 See the [Installation](https://github.com/gitbucket/gitbucket#installation) section of README. 
 
 We strongly recommend to backup your data before upgrade GitBucket.
 
-## 8. How to backup GitBucket data?
+## 7. How to backup GitBucket data?
 
 Basically, you can backup GitBucket data by copying `GITBUCKET_HOME` directory (`~/.gitbucket` in default) to the other place **after stopping GitBucket**.
 
 See [[Backup]] also to check advanced topics about backup.
 
-## 9. How to contribute to GitBucket?
+## 8. How to contribute to GitBucket?
 
 You can help the project in many different ways:
 
@@ -85,7 +75,7 @@ You can help the project in many different ways:
 - we need help to consume/answer issues. If you know any answer to some issues, please help us answering them.
 - when contributing, please follow our [contributing](https://github.com/gitbucket/gitbucket/blob/master/.github/CONTRIBUTING.md) guidelines and respect the templates when creating issues and pull-request
 
-## 10. How to reset admin password?
+## 9. How to reset admin password?
 
 You can reset admin password by updating the database directly by executing the following SQL:
 
