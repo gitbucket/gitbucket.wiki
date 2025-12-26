@@ -43,6 +43,7 @@
 
 - [Kanban Board plugin](https://github.com/kasancode/gitbucket-label-kanban-plugin): A plugin for Kanban style issue management in GitBucket.
 - [Gantt Chart plugin](https://github.com/kasancode/gitbucket-gantt-plugin): A plugin for rendering a Gantt Chart view of the GitBucket issues.
+- [Flexible Gantt Plugin](https://github.com/yasumichi/gitbucket-flexible-gantt-plugin): A plugin that adds start date, end date, progress and dependent issues to issues and reflects them in the Gantt chart.
 
 # File Viewer
 
