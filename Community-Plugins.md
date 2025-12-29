@@ -60,4 +60,5 @@
 - [CsvTsv plugin](https://github.com/onukura/gitbucket-csvtsv-plugin): A plugin for rendering csv and tsv files.
 - [SMILES plugin](https://github.com/onukura/gitbucket-smiles-plugin): A plugin for rendering chemical language SMILES.
 - [Draw.io plugin](https://github.com/onukura/gitbucket-drawio-plugin): A plugin for rendering Draw.io files.
+- [Draw.io plugin(forked Version)](https://github.com/yasumichi/gitbucket-drawio-plugin): A plugin for rendering Draw.io files.(You can modify it to use self-hosted draw.io.)
 - [Markdown Enhanced plugin](https://github.com/yasumichi/gitbucket-markdown-enhanced): Enhance Markdown support of GitBucket
