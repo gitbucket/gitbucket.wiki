@@ -7,6 +7,7 @@
 # Analysis
 
 - [Commits Graph plugin](https://github.com/yoshiyoshifujii/gitbucket-commitgraphs-plugin): Add commit graph views to GitBucket.
+- [Commits Graph Chart.js plugin](https://github.com/yasumichi/gitbucket-commitgraphs-chartjs-plugin): Add a commit graph view to GitBucket, which is used in a closed environment.
 - [Bugspots plugin](https://github.com/yoshiyoshifujii/gitbucket-bugspots-plugin): Add Google bugspots functionality to GitBucket.
 - [Network plugin](https://github.com/mrkm4ntr/gitbucket-network-plugin): Network graph for GitBucket.
 - [FESS plugin](https://github.com/codelibs/gitbucket-fess-plugin): Fast enterprise search for GitBucket using a FESS server.
