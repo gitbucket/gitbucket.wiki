@@ -39,6 +39,7 @@
 - [Explorer plugin](https://github.com/gitbucket-plugins/gitbucket-explorer-plugin): Explorer like navigation side panel for your projects.
 - [Code Highlighter plugin](https://github.com/kaz-on/gitbucket-code-highlighter-plugin): Enhanced code syntax highlighting and additional themes for GitBucket.
 - [Popovers plugin](https://github.com/kaz-on/gitbucket-popovers-plugin): Show popover preview on links to issues and pull requests.
+- [GitBucket Ace Mode Selector](https://github.com/yasumichi/gitbucket-ace-mode-selector/): Installing this plugin allows you to change the keyboard handler of the ace editor that appears when editing files in the repository.(Default/Emacs/Vim)
 
 # Project Management
 
