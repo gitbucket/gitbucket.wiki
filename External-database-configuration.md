@@ -65,7 +65,7 @@ db {
 
 GitBucket has provided data exporting and importing since 4.0.
 
-![Data export and import](https://github.com/gitbucket/gitbucket/wiki/database_export.png)
+![Data export and import](database_export.png)
 
 If you have existing data in embedded H2 database, you can move your data to external database from H2 database by following operation:
 
