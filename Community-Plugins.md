@@ -32,6 +32,7 @@
 - [Maven Repository plugin](https://github.com/takezoe/gitbucket-maven-repository-plugin): GitBucket plugin that provides Maven repository hosting on GitBucket.
 - [Mirror plugin](https://github.com/alexandremenif/gitbucket-mirror-plugin): This plugin adds repository mirroring to GitBucket.
 - [Embedded snippets plugin](https://github.com/onukura/gitbucket-embedding-plugin): Show link to code as snippet.
+- [MCP Plugin](https://github.com/DADA-TUDA/gitbucket-mcp-plugin): This plugin adds MCP API to GitBucket.
 
 # UI
 
