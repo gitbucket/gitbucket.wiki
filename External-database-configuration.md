@@ -34,7 +34,7 @@ db {
 
 It's not supported officially, but it might work with MariaDB 10.2.1 (or higher, up to version 10.4.3, see [issue #2361](https://github.com/gitbucket/gitbucket/issues/2361) occurring on MariaDB 10.4.4 or higher) as well.
 
-### PostgreSQL 9.5 (or higher)
+### PostgreSQL 14 (or higher)
 
 Prerequisites:
 Create database and user with login rights, for example using the postgres commandline tool.
