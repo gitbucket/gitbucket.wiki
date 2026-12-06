@@ -54,14 +54,18 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
    * [Merge a pull request](https://docs.github.com/en/free-pro-team@latest/rest/reference/pulls#merge-a-pull-request) (since v4.35.0)
  * Repositories
    * [List public repositories](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#list-public-repositories) (since v4.35.0)
-   * [List repositories for the authenticated user](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#list-repositories-for-the-authenticated-user)
+   * [List repositories for the authenticated user](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#list-repositories-for-the-authenticated-user) (404 in v4.48.0, fixed in v4.49.0)
    * [List repositories for a user](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#list-repositories-for-a-user)
    * [List organization repositories](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#list-organization-repositories)
    * [List repository tags](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#list-repository-tags) (since v4.35.0)
    * [Get a repository](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#get-a-repository)
+   * Get a repository by ID: `GET /repositories/{id}` (since v4.47.0)
    * [Create a repository for the authenticated user](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#create-a-repository-for-the-authenticated-user)
    * [Create an organization-repository](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#create-an-organization-repository)
    * [Enabling and disabling branch protection](https://web.archive.org/web/20160216211709/https://developer.github.com/v3/repos/#enabling-and-disabling-branch-protection) (since v3.11)
+   * Forks
+     * [List forks](https://docs.github.com/en/rest/repos/forks#list-forks) (since v4.47.0)
+     * [Create a fork](https://docs.github.com/en/rest/repos/forks#create-a-fork) (since v4.47.0)
    * Status
      * [Create a commit Status](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#create-a-commit-status)
      * [List Statuses for a specific Ref](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#list-commit-statuses-for-a-reference)
@@ -82,6 +86,7 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
      * [Get repository content](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#get-repository-content) (since v4.3)
      * [Create or update file contents](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#create-or-update-file-contents) (since v4.31)
    * Reference
+     * List all references: `GET /repos/{owner}/{repo}/git/refs` (since v4.37.0)
      * [Get a reference](https://docs.github.com/en/free-pro-team@latest/rest/reference/git#get-a-reference) (since v4.3)
      * [Create a reference](https://docs.github.com/en/free-pro-team@latest/rest/reference/git#create-a-reference) (since v4.35.0)
      * [Update a reference](https://docs.github.com/en/free-pro-team@latest/rest/reference/git#update-a-reference) (since v4.35.0)
@@ -98,22 +103,36 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
      * [Get a repository webhook](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#get-a-repository-webhook) (since v4.35.0)
      * [Update a repository webhook](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#update-a-repository-webhook) (since v4.35.0)
      * [Delete a repository webhook](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#delete-a-repository-webhook) (since v4.35.0)
+ * Releases (GitBucket identifies releases by tag name and assets by `file_id`, not by numeric IDs)
+   * [List releases](https://docs.github.com/en/rest/releases/releases#list-releases) (since v4.31.0)
+   * [Get the latest release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) (since v4.31.0)
+   * [Get a release by tag name](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name) (since v4.31.0)
+   * [Create a release](https://docs.github.com/en/rest/releases/releases#create-a-release) (since v4.31.0)
+   * [Update a release](https://docs.github.com/en/rest/releases/releases#update-a-release): `PATCH /repos/{owner}/{repo}/releases/{tag}` (since v4.31.0)
+   * [Delete a release](https://docs.github.com/en/rest/releases/releases#delete-a-release): `DELETE /repos/{owner}/{repo}/releases/{tag}` (since v4.31.0)
+   * [Upload a release asset](https://docs.github.com/en/rest/releases/assets#upload-a-release-asset): `POST /repos/{owner}/{repo}/releases/{tag}/assets?name={name}` on the API host, not an upload host (since v4.31.0; v4.48.0 and older can store large uploads truncated, fixed in v4.49.0)
+   * [Get a release asset](https://docs.github.com/en/rest/releases/assets#get-a-release-asset): `GET /repos/{owner}/{repo}/releases/{tag}/assets/{file_id}` (since v4.31.0)
  * Users
    * [Get a user](https://docs.github.com/en/free-pro-team@latest/rest/reference/users#get-a-user)
    * [Get the authenticated user](https://docs.github.com/en/free-pro-team@latest/rest/reference/users#get-the-authenticated-user)
+   * [Get a user using their ID](https://docs.github.com/en/rest/users/users#get-a-user-using-their-id) (since v4.48.0)
    * [Update the authenticated user](https://docs.github.com/en/free-pro-team@latest/rest/reference/users#update-the-authenticated-user) (since v4.30)
    * [Get all users](https://docs.github.com/en/free-pro-team@latest/rest/reference/users#list-users) (since v4.30)
    * [List repositories for a user](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#list-repositories-for-a-user) (since v4.3)
    * [Create a new user](https://docs.github.com/en/enterprise-server@2.21/rest/reference/enterprise-admin#create-a-user) (since v4.30)
    * [Suspend a user](https://docs.github.com/en/enterprise-server@2.21/rest/reference/enterprise-admin#suspend-a-user) (since v4.30)
-   * [Unsuspend a user](https://docs.github.com/en/enterprise-server@2.21/rest/reference/enterprise-admin#unsuspend-a-user) (v4.30)
+   * [Unsuspend a user](https://docs.github.com/en/enterprise-server@2.21/rest/reference/enterprise-admin#unsuspend-a-user) (since v4.30)
  * Groups
-   * [List your groups](https://docs.github.com/en/free-pro-team@latest/rest/reference/orgs#list-organizations-for-a-user) (since v4.30)
+   * [List your groups](https://docs.github.com/en/rest/orgs/orgs#list-organizations-for-the-authenticated-user) (since v4.30; 404 in v4.48.0, fixed in v4.49.0)
+   * [List groups for a user](https://docs.github.com/en/rest/orgs/orgs#list-organizations-for-a-user) (since v4.30)
    * [List all groups](https://docs.github.com/en/free-pro-team@latest/rest/reference/orgs#list-organizations) (since v4.30)
-   * [Get an group](https://docs.github.com/en/free-pro-team@latest/rest/reference/orgs#get-an-organization) (since v4.3)
+   * [Get a group](https://docs.github.com/en/free-pro-team@latest/rest/reference/orgs#get-an-organization) (since v4.3)
    * [List repositories for this group](https://docs.github.com/en/free-pro-team@latest/rest/reference/repos#list-organization-repositories) (since v4.3)
    * [Create a new group](https://docs.github.com/en/enterprise-server@2.21/rest/reference/enterprise-admin#create-an-organization) (since v4.31.0)
-
+ * GitBucket-only
+   * List installed plugins: `GET /gitbucket/plugins` (since v4.23.0)
+   * Get raw file contents: `GET /repos/{owner}/{repo}/raw/{ref}/{path}` (since v3.10)
+   * Close or reopen an issue or pull request with a comment: `POST /repos/{owner}/{repo}/issues/{number}/comments?action=close` or `?action=reopen` (since v3.13)
 
 ### Example
 
