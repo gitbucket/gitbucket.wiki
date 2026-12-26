@@ -1,15 +1,15 @@
 FAQ
 ===
 
-  1. [What's default root username and password?](#2-whats-default-root-username-and-password)
-  1. [What's limitation of password?](#3-whats-limitation-of-password)
-  1. [Docker image?](#4-docker-image)
-  1. ["Unsupported major.minor version 52.0" Error?](#5-unsupported-majorminor-version-520-error)
-  1. [```gitbucket-gist-plugin``` doesn't work after upgrading to GitBucket 4.x](#6-gitbucket-gist-plugin-doesnt-work-after-upgrading-to-gitbucket-4x)
-  1. [How to upgrade GitBucket?](#7-how-to-upgrade-gitbucket)
-  1. [How to backup GitBucket data?](#8-how-to-backup-gitbucket-data)
-  1. [How to contribute to GitBucket?](#9-how-to-contribute-to-gitbucket)
-  1. [How to reset admin password?](#10-how-to-reset-admin-password)
+  1. [What's default root username and password?](#1-whats-default-root-username-and-password)
+  1. [What's limitation of password?](#2-whats-limitation-of-password)
+  1. [Docker image?](#3-docker-image)
+  1. ["UnsupportedClassVersionError" or GitBucket doesn't start?](#4-unsupportedclassversionerror-or-gitbucket-doesnt-start)
+  1. [```gitbucket-gist-plugin``` doesn't work after upgrading to GitBucket 4.x](#5-gitbucket-gist-plugin-doesnt-work-after-upgrading-to-gitbucket-4x)
+  1. [How to upgrade GitBucket?](#6-how-to-upgrade-gitbucket)
+  1. [How to backup GitBucket data?](#7-how-to-backup-gitbucket-data)
+  1. [How to contribute to GitBucket?](#8-how-to-contribute-to-gitbucket)
+  1. [How to reset admin password?](#9-how-to-reset-admin-password)
 
 -----
 ## 1. What's default root username and password?
