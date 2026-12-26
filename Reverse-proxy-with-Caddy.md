@@ -1,27 +1,51 @@
 Prerequisites
 ------------
 
-1. [Caddy](https://caddyserver.com/) installed and running
-2. GitBucket running on some `PORT` (the default is 8080). For easier config use also the prefix `--prefix=gitbucket`.
-3. Know the `DOMAIN` you want GitBucket to be run on.
+1. [Caddy 2](https://caddyserver.com/docs/install) installed and running
+2. GitBucket running on some `<PORT>` (the default is 8080). Start it with `--host=127.0.0.1`, so it is reachable only through Caddy.
+3. Know the `<DOMAIN>` you want GitBucket to be run on.
 
 Configuration
 -------------
-Add the following to your Caddy config file:
+Add the following to your Caddyfile:
 ```
-DOMAIN {
-    root /srv/site/www
-    gzip
-    log  /var/logs/sites/access.log
-    proxy /gitbucket localhost:PORT {
-        transparent
-    }
+# <DOMAIN>  e.g. git.example.com
+# <PORT>    e.g. 8080
+<DOMAIN> {
+	encode gzip
+	log {
+		output file /var/log/caddy/gitbucket-access.log
+	}
+	reverse_proxy 127.0.0.1:<PORT>
 }
 ```
+
+To run GitBucket under a path, e.g. `https://<DOMAIN>/gitbucket`, start it with `--prefix=gitbucket` and use:
+```
+# <DOMAIN>  e.g. git.example.com  (GitBucket then runs at https://git.example.com/gitbucket)
+# <PORT>    e.g. 8080
+<DOMAIN> {
+	encode gzip
+	log {
+		output file /var/log/caddy/gitbucket-access.log
+	}
+	redir /gitbucket /gitbucket/
+	reverse_proxy /gitbucket/* 127.0.0.1:<PORT>
+}
+```
+
+Then set **Base URL** in GitBucket (System settings) to `https://<DOMAIN>` (or `https://<DOMAIN>/gitbucket`).
+
+Caddy forwards HTTP only: Git over SSH connects to GitBucket's SSH port directly.
+
+Pages plugin
+------------
+
+To serve the pages of the [pages plugin](https://github.com/gitbucket/gitbucket-pages-plugin) from a second host, see [[Pages plugin on a second host]].
 
 Notes
 -----
 
-Besides the extremely simple configuration, the main advantage of Caddy is the the automatic SSL certificate handling https://caddyserver.com/features .
+Besides the simple configuration, the main advantage of Caddy is the [automatic HTTPS](https://caddyserver.com/docs/automatic-https): it gets and renews the certificate for `<DOMAIN>`.
 
-To run Caddy as a systemd service, follow https://github.com/mholt/caddy/tree/master/dist/init/linux-systemd
+The official packages run Caddy as a systemd service with `/etc/caddy/Caddyfile`; see [Linux service](https://caddyserver.com/docs/running#linux-service).

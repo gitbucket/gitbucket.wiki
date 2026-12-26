@@ -60,3 +60,7 @@ If you have never configured the cache zone, add the following line to the top l
 ```
 proxy_cache_path /var/lib/nginx/cache levels=1:2 keys_zone=cache:512m inactive=1d  max_size=60g;
 ```
+
+### Pages plugin
+
+To serve the pages of the [pages plugin](https://github.com/gitbucket/gitbucket-pages-plugin) from a second host, see [[Pages plugin on a second host]].

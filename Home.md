@@ -13,6 +13,7 @@ Welcome to the GitBucket wiki!
  * [[Reverse proxy with Nginx]]
  * [[Reverse proxy with Apache]]
  * [[Reverse proxy with Caddy]]
+ * [[Pages plugin on a second host]]
  * [[Complete Ubuntu installation guide (Tomcat, MySQL, Apache reverse proxy)|Installation-on-ubuntu-16.04-with-oracle_java8---tomcat8---mysql---proper-apache_proxy]]
  * [[Install as a systemd Service]]
  * [[Importing existing repos]] (migration guide)
