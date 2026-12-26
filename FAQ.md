@@ -28,20 +28,17 @@ If you use more strong password, GitBucket suggests to use external authorizatio
 
 See https://github.com/gitbucket/gitbucket/wiki/Docker for more details.
 
-## 4. "Unsupported major.minor version 52.0" Error?
+## 4. "UnsupportedClassVersionError" or GitBucket doesn't start?
 
-GitBucket requires Java8 or higher.
+GitBucket 4.42.0 and later require Java 17 or later; Java 25, the latest LTS, is recommended. Older versions: 4.40.0 and 4.41.0 need Java 11, earlier ones Java 8. Check the version with `java -version`, using the same `java` that starts GitBucket.
 
-Upgrade your Java installation if you get the following exception:
+On Java 8 GitBucket stops with:
 
 ```
-Exception in thread "main" java.lang.UnsupportedClassVersionError: org/eclipse/jetty/server/Handler : Unsupported major.minor version 52.0
-        at java.lang.ClassLoader.defineClass1(Native Method)
-        at java.lang.ClassLoader.defineClass(ClassLoader.java:800)
-        at java.security.SecureClassLoader.defineClass(SecureClassLoader.java:142)
-        at java.net.URLClassLoader.defineClass(URLClassLoader.java:449)
-        ...
+Exception in thread "main" java.lang.UnsupportedClassVersionError: JettyLauncher has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java Runtime only recognizes class file versions up to 52.0
 ```
+
+On Java 11 it doesn't start and logs no error.
 
 ## 5. ```gitbucket-gist-plugin``` doesn't work after upgrading to GitBucket 4.x
 
