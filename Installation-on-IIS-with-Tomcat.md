@@ -2,7 +2,7 @@
 * Tested on Windows Server 2012 R2 (Version 6.2, Build 9200) with IIS 8.5.9600.16384 
 * Install JRE 8
  * [Install Tomcat 8.5 service on Windows Server](http://apache.ip-guide.com/tomcat/tomcat-8/v8.5.20/bin/apache-tomcat-8.5.20.exe) - install to `C:\tomcat8`, use default ports
- * [Download Tomcat connector for IIS](https://iplogger.org/2nxcQ8)
+ * [Download Tomcat connector for IIS](https://www.apache.org/dist/tomcat/tomcat-connectors/jk/binaries/windows/tomcat-connectors-1.2.42-windows-x86_64-iis.zip)
    * Copy isapi_redirect.dll from zip to `C:\tomcat8\bin\isapi_redirect.dll`
  * Create Registry entries with Regedit:
 ```reg
@@ -44,7 +44,7 @@ worker.worker1.type=ajp13
 If you have trouble with this configuration refer to [Configure IIS 8 and Tomcat Connector ISAPI Filter on Windows Server 2012](https://www.lisenet.com/2016/configure-iis-8-and-tomcat-connector-isapi-filter-on-windows-server-2012/)
 
 ## Helicontech Zoo, can be used to host GitBucket versions 3.10 and below (Java 7).
-Using [Helicontech Zoo](https://iplogger.org/2nxcQ8) we can deploy GitBucket as a java servlet on IIS
+Using [Helicontech Zoo](http://www.helicontech.com/articles/deploying-java-servlet-applications-on-windows-with-iis/) we can deploy GitBucket as a java servlet on IIS
 
 * Use GitBucket versions 3.10 and below, higher versions require Java 8
 * Install Java 7

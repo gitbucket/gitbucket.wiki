@@ -1,7 +1,7 @@
 Prerequisites
 ------------
 
-1. [Caddy](https://iplogger.org/2nXcQ8) installed and running
+1. [Caddy](https://caddyserver.com/) installed and running
 2. GitBucket running on some `PORT` (the default is 8080). For easier config use also the prefix `--prefix=gitbucket`.
 3. Know the `DOMAIN` you want GitBucket to be run on.
 
