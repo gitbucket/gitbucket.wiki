@@ -52,7 +52,7 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
    * [List commits on a pull request](https://docs.github.com/en/rest/pulls/pulls#list-commits-on-a-pull-request)
    * [Check if a pull request has been merged](https://docs.github.com/en/rest/pulls/pulls#check-if-a-pull-request-has-been-merged) (since v4.30)
    * [Merge a pull request](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request) (since v4.35.0)
- * Repositories
+ * Repositories (repository objects have `has_wiki`, `created_at`, `updated_at` and `pushed_at` since v4.49.0; `updated_at` changes when the repository settings are saved, `pushed_at` with pushes, merges, commits in the web UI and wiki edits)
    * [List public repositories](https://docs.github.com/en/rest/repos/repos#list-public-repositories) (since v4.35.0)
    * [List repositories for the authenticated user](https://docs.github.com/en/rest/repos/repos#list-repositories-for-the-authenticated-user) (404 in v4.48.0, fixed in v4.49.0)
    * [List repositories for a user](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user)
@@ -83,7 +83,7 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
      * [Get a commit](https://docs.github.com/en/rest/commits/commits#get-a-commit) (since v4.17)
    * Contents
      * [Get a repository README](https://docs.github.com/en/rest/repos/contents#get-a-repository-readme) (since v4.35.0)
-     * [Get repository content](https://docs.github.com/en/rest/repos/contents#get-repository-content) (since v4.3)
+     * [Get repository content](https://docs.github.com/en/rest/repos/contents#get-repository-content) (since v4.3; the raw file with `Accept: application/vnd.github.v3.raw`, also with `application/vnd.github.raw` since v4.49.0)
      * [Create or update file contents](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents) (since v4.31)
    * Reference
      * List all references: `GET /repos/{owner}/{repo}/git/refs` (since v4.37.0)
@@ -103,7 +103,7 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
      * [Get a repository webhook](https://docs.github.com/en/rest/repos/webhooks#get-a-repository-webhook) (since v4.35.0)
      * [Update a repository webhook](https://docs.github.com/en/rest/repos/webhooks#update-a-repository-webhook) (since v4.35.0)
      * [Delete a repository webhook](https://docs.github.com/en/rest/repos/webhooks#delete-a-repository-webhook) (since v4.35.0)
- * Releases (GitBucket identifies releases by tag name and assets by `file_id`, not by numeric IDs)
+ * Releases (GitBucket identifies releases by tag name and assets by `file_id`, not by numeric IDs; release and asset objects have `created_at` and `updated_at`, assets `content_type`, since v4.49.0)
    * [List releases](https://docs.github.com/en/rest/releases/releases#list-releases) (since v4.31.0)
    * [Get the latest release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) (since v4.31.0)
    * [Get a release by tag name](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name) (since v4.31.0)
@@ -111,8 +111,8 @@ GitBucket does not fully implement the GitHub API/webhook and respects only a su
    * [Update a release](https://docs.github.com/en/rest/releases/releases#update-a-release): `PATCH /repos/{owner}/{repo}/releases/{tag}` (since v4.31.0)
    * [Delete a release](https://docs.github.com/en/rest/releases/releases#delete-a-release): `DELETE /repos/{owner}/{repo}/releases/{tag}` (since v4.31.0)
    * [Upload a release asset](https://docs.github.com/en/rest/releases/assets#upload-a-release-asset): `POST /repos/{owner}/{repo}/releases/{tag}/assets?name={name}` on the API host, not an upload host (since v4.31.0; v4.48.0 and older can store large uploads truncated, fixed in v4.49.0)
-   * [Get a release asset](https://docs.github.com/en/rest/releases/assets#get-a-release-asset): `GET /repos/{owner}/{repo}/releases/{tag}/assets/{file_id}` (since v4.31.0)
- * Users
+   * [Get a release asset](https://docs.github.com/en/rest/releases/assets#get-a-release-asset): `GET /repos/{owner}/{repo}/releases/{tag}/assets/{file_id}` (since v4.31.0; the file itself with `Accept: application/octet-stream` since v4.49.0)
+ * Users (user objects have `name`, the full name, since v4.49.0)
    * [Get a user](https://docs.github.com/en/rest/users/users#get-a-user)
    * [Get the authenticated user](https://docs.github.com/en/rest/users/users#get-the-authenticated-user)
    * [Get a user using their ID](https://docs.github.com/en/rest/users/users#get-a-user-using-their-id) (since v4.48.0)
