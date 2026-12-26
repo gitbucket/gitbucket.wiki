@@ -56,48 +56,14 @@ Example:
 
 # Tomcat
 
-## Tomcat 7
+GitBucket runs on Tomcat 9. Tomcat 10 and later use Jakarta EE (`jakarta.servlet`) and can't run GitBucket. Tomcat 7, 8 and 8.5 are end of life. If your distribution only ships Tomcat 10 or later, install Tomcat 9 from [tomcat.apache.org](https://tomcat.apache.org/download-90.cgi).
 
-- install java8
-- install tomcat7
-Open /etc/tomcat/tomcat.conf and add the following line:
-
-JAVA_OPTS="-Djava.security.egd=file:/dev/urandom"
-Also edit /etc/tomcat/server.xml to have an ending similar to this:
-
-<Context path="" docBase="gitbucket">
-        <!-- Default set of monitored resources -->
-        <WatchedResource>WEB-INF/web.xml</WatchedResource>
-</Context>
-
-Time to get GitBucket itself. Make sure to change the version number to the latest:
-
-- 'export GITBUCKET_VERSION='4.20.0''
-- 'wget https://github.com/gitbucket/gitbucket/releases/download/${GITBUCKET_VERSION}/gitbucket.war'
-- 'cp gitbucket.war /var/lib/tomcat/webapps/gitbucket.war'
-- 'chown root.tomcat /var/lib/tomcat/webapps/gitbucket.war'
-- 'restorecon -v /var/lib/tomcat/webapps/gitbucket.war'
-- 'ln -s /usr/share/tomcat/.gitbucket /opt/gitbucket'
-
-Make sure SELinux won’t intervene, so install the GitBucket SELinux policy module and also fix file permissions, as explained on the link.
-
-Start tomcat
-- 'service tomcat start'
-
-## Tomcat 8
-
-- install java8
-- install tomcat8
-- `mkdir /var/gitbucket`
-- `chown tomcat8:tomcat8 /var/gitbucket`
-- `echo "GITBUCKET_HOME=/var/gitbucket" >> /etc/default/tomcat8`
-- deploy `gitbucket.war` into `/var/lib/tomcat8/webapps`
-- `service tomcat8 restart`
+GitBucket needs Java 17 or later; Java 25, the latest LTS, is recommended.
 
 ## Tomcat 9
 
+- install Java 25 (or at least Java 17)
 - install tomcat9
-- install java8 (not java 11 because of some issues, see: https://github.com/gitbucket/gitbucket/issues/3183)
 - `mkdir -p /home/tomcat9/.gitbucket`
 - `chown tomcat9:tomcat9 /home/tomcat9/.gitbucket`
 - deploy gitbucket.war into `/var/lib/tomcat9/webapps`
