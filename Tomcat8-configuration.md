@@ -2,25 +2,17 @@
 I will add more info as i discover (@tlcd96)
 
 ### location in ubuntu of `catalina.properties`
-`/var/lib/tomcat8/conf/catalina.properties`
+`/var/lib/tomcat9/conf/catalina.properties`
 
-### Max Size Upload
+### Upload limits
 
-To set Maximum file upload, add to the end of `catalina.properties`
+Since 4.34.0 the upload limits are set by an administrator in `Administration > System settings > File upload` (sizes in bytes, timeouts in milliseconds). To fix them in Tomcat instead, add to the end of `catalina.properties`, for example:
 
-`gitbucket.maxFileSize=(Size in KB)`
+`gitbucket.upload.maxFileSize=10485760` (10 MB)
 
-### Upload Timeout
+`gitbucket.upload.timeout=30000` (30 seconds)
 
-To Set the Upload Timeout, add to the end of `catalina.properties`
-
-`gitbucket.UploadTimeout=(time*1000)` 
-
-(the 1000 is the time in milliseconds, put the value after the multiplication)
-
-for example:
-
-30 seconds is `gitbucket.UploadTimeout=30000`
+`gitbucket.upload.largeMaxFileSize` and `gitbucket.upload.largeTimeout` are the limits for release files. A value set this way overrides the one in the admin page. The old `gitbucket.maxFileSize` and `gitbucket.UploadTimeout` are not read any more.
 
 ### GitBucket Home 
 (i do not recommend changing this if you don't know what is does)
@@ -44,10 +36,13 @@ the config to add to catalina.properties is:
 see: [Tracing and Logging](https://github.com/gitbucket/gitbucket/wiki/Tracing-and-logging#for-tomcat8tomcat9) for more info.
 
 ```
-gitbucket.maxFileSize
-gitbucket.UploadTimeout
 gitbucket.home
 gitbucket.pluginDir
-gitbucket.validate.password
+gitbucket.upload.maxFileSize
+gitbucket.upload.timeout
+gitbucket.upload.largeMaxFileSize
+gitbucket.upload.largeTimeout
 logback.configurationFile
 ```
+
+Any other item of `gitbucket.conf` works the same way with a `gitbucket.` prefix, see [Basic configurations](https://github.com/gitbucket/gitbucket/wiki/Basic-configurations#overwrite-configuration).
