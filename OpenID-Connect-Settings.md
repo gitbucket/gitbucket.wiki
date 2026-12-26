@@ -36,7 +36,7 @@ Setup your GitBucket:
 
 Note that any Google users can sign in to your GitBucket. Make sure restricted people can access to your GitBucket.
 
-See also https://developers.google.com/identity/protocols/OpenIDConnect.
+See also https://developers.google.com/identity/openid-connect/openid-connect.
 
 ### Azure AD
 
