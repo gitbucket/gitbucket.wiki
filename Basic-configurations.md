@@ -3,7 +3,8 @@
 The following options are available in the standalone mode (`java -jar gitbucket.war`):
 
 - `--gitbucket.home=[DATA_DIR]`
-  - Data directory of this GitBucket instance (default is `~/.gitbucket`).
+  - Data directory of this GitBucket instance. GitBucket uses the first of: this option or the system property `gitbucket.home`, the environment variable `GITBUCKET_HOME`, `~/gitbucket` if it contains a `version` file (the default of early versions), `~/.gitbucket`.
+  - Set it explicitly for a real instance. Anything started without it on the same machine and user (another GitBucket version, a plugin's test run) uses the same default directory and can change or break the instance's data.
 - `--connectors=[HTTP,HTTPS]` (since v4.37.0)
   - Comma separated list of connectors to activate, accepted values are `http` and `https`; case-insensitive, defaults to `http`.
 - `--host=[HOSTNAME]`
@@ -55,10 +56,11 @@ Most of these options can be given via environment variables or system propertie
 |--key_manager_password   |GITBUCKET_KEYMANAGERPASSWORD      |-                          |
 |--redirect_https         |GITBUCKET_REDIRECTHTTPS           |-                          |
 |--prefix                 |GITBUCKET_PREFIX                  |-                          |
-|--temp_dir               |GITBUCKET_TEMPDIR                 |gitbucket.tempDir          |
+|--temp_dir               |GITBUCKET_TEMPDIR                 |-                          |
 |--plugin_dir             |GITBUCKET_PLUGINDIR               |gitbucket.pluginDir        |
 |--jetty_idle_timeout     |GITBUCKET_JETTYIDLETIMEOUT        |-                          |
-|--disable_cache.         |GITBUCKET_DISABLECACHE.           |gitbucket.disableCache     |
+|--disable_cache          |GITBUCKET_DISABLECACHE            |gitbucket.disableCache     |
+|--disable_news_feed      |GITBUCKET_DISABLENEWSFEED         |gitbucket.disableNewsFeed  |
 
 ```bash
 # System property
