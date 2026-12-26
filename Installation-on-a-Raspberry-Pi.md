@@ -7,9 +7,9 @@ The goal is to have a Git Server on a Raspberry Pi. GitBucket shall run as a ser
 
 ### 1. Install OpenJDK
 
-First we need to install Java JRE on the RPi: 
+First we need to install a Java runtime on the RPi. GitBucket needs Java 17 or later; Java 25, the latest LTS, is recommended. On Raspberry Pi OS 12 (bookworm), for example:
 
-`sudo apt-get install openjdk-8-jre`
+`sudo apt-get install openjdk-17-jre-headless`
 
 
 ### 2. Create User and Usergroup for GitBucket
