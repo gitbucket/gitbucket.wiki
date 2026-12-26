@@ -25,6 +25,7 @@ Welcome to the GitBucket wiki!
  * [[Enabling SSH access to repository]]
  * [[LDAP Authentication Settings]]
  * [[OpenID Connect Settings]]
+ * [[Outbound requests]] (webhooks, clone from URL)
  * [[Performance]]
  * [[Tracing and logging]]
 
