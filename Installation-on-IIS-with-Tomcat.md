@@ -1,8 +1,8 @@
-## Tomcat 8.5 can be used to host GitBucket versions above 3.10 (Java 8)
-* Tested on Windows Server 2012 R2 (Version 6.2, Build 9200) with IIS 8.5.9600.16384 
-* Install JRE 8
- * [Install Tomcat 8.5 service on Windows Server](http://apache.ip-guide.com/tomcat/tomcat-8/v8.5.20/bin/apache-tomcat-8.5.20.exe) - install to `C:\tomcat8`, use default ports
- * [Download Tomcat connector for IIS](https://www.apache.org/dist/tomcat/tomcat-connectors/jk/binaries/windows/tomcat-connectors-1.2.42-windows-x86_64-iis.zip)
+## Tomcat behind IIS, for GitBucket versions above 3.10
+* Written for Tomcat 8.5 and Java 8 on Windows Server 2012 R2 (Version 6.2, Build 9200) with IIS 8.5.9600.16384. Current GitBucket needs Tomcat 9 (Tomcat 10 and later can't run it) and Java 17 or later; Java 25, the latest LTS, is recommended. The paths below still say `C:\tomcat8`.
+* Install Java 25 (or at least Java 17)
+ * [Install the Tomcat 9 service on Windows Server](https://tomcat.apache.org/download-90.cgi) ("32-bit/64-bit Windows Service Installer") - install to `C:\tomcat8`, use default ports
+ * [Download the Tomcat connector for IIS](https://tomcat.apache.org/download-connectors.cgi) (`tomcat-connectors-<version>-windows-x86_64-iis.zip`)
    * Copy isapi_redirect.dll from zip to `C:\tomcat8\bin\isapi_redirect.dll`
  * Create Registry entries with Regedit:
 ```reg
